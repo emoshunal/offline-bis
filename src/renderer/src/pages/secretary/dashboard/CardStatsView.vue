@@ -1,166 +1,117 @@
 <template>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
-        <!-- <div class="card bg-primary text-primary-content p-4 flex flex-col justify-between shadow-lg rounded-lg">
-            <div class="flex items-center justify-between">
-                <div>
-                    <div class="text-sm font-medium">Total Active Residents</div>
-                    <div class="mt-2 text-3xl font-bold">120</div>
-                </div>
-                <svg class="w-10 h-10 text-white dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
-                        d="M4.5 17H4a1 1 0 0 1-1-1 3 3 0 0 1 3-3h1m0-3.05A2.5 2.5 0 1 1 9 5.5M19.5 17h.5a1 1 0 0 0 1-1 3 3 0 0 0-3-3h-1m0-3.05a2.5 2.5 0 1 0-2-4.45m.5 13.5h-7a1 1 0 0 1-1-1 3 3 0 0 1 3-3h3a3 3 0 0 1 3 3 1 1 0 0 1-1 1Zm-1-9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" />
-                </svg>
-
-            </div>
+  <div class="space-y-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <RouterLink
+        v-for="card in cards"
+        :key="card.label"
+        :to="card.to"
+        class="group relative overflow-hidden bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all"
+      >
+        <div class="absolute inset-x-0 top-0 h-1" :style="{ background: card.color }"></div>
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">{{ card.label }}</p>
+            <p class="text-3xl font-black text-slate-800 mt-1">{{ format(card.value) }}</p>
+            <p class="text-[11px] font-semibold mt-1" :class="card.noteClass">{{ card.note }}</p>
+          </div>
+          <div
+            class="w-11 h-11 rounded-xl grid place-items-center"
+            :style="{ background: card.color + '14', color: card.color }"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" :d="card.icon" />
+            </svg>
+          </div>
         </div>
-  
-        <div class="card bg-secondary text-secondary-content p-4 flex flex-col justify-between shadow-lg rounded-lg">
-            <div class="flex items-center justify-between">
-                <div>
-                    <div class="text-sm font-medium">Total Households</div>
-                    <div class="mt-2 text-3xl font-bold">85</div>
-                </div>
-                <svg class="w-10 h-10 text-white dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5" />
-                </svg>
-            </div>
-
-        </div>
-
-
-        <div class="card bg-accent text-accent-content p-4 flex flex-col justify-between shadow-lg rounded-lg">
-            <div class="flex items-center justify-between">
-                <div>
-                    <div class="text-sm font-medium">Total Blotter Cases</div>
-                    <div class="mt-2 text-3xl font-bold">15</div>
-                </div>
-                <svg class="w-10 h-10 text-white dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 13V8m0 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                </svg>
-            </div>
-
-        </div>
-
-        <div class="card bg-info text-info-content p-4 flex flex-col justify-between shadow-lg rounded-lg">
-            <div class="flex items-center justify-between">
-                <div>
-                    <div class="text-sm font-medium">Issued Certificates</div>
-                    <div class="mt-2 text-3xl font-bold">5</div>
-                </div>
-                <svg class="w-10 h-10 text-white dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M10 3v4a1 1 0 0 1-1 1H5m4 6 2 2 4-4m4-8v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1Z" />
-                </svg>
-
-            </div>
-
-        </div>  -->
-        <div class="card bg-white shadow border-1 border-gray-200 p-4 rounded-xl flex flex-row justify-around">
-            <div class="">
-                <div class="text-sm font-semibold text-gray-500">Total Residents</div>
-                <div class="text-2xl font-bold">{{ totalResidents }}</div>
-            </div>
-            <div>
-                <svg class="w-12 h-12 text-blue-500 dark:text-white" aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
-                        d="M4.5 17H4a1 1 0 0 1-1-1 3 3 0 0 1 3-3h1m0-3.05A2.5 2.5 0 1 1 9 5.5M19.5 17h.5a1 1 0 0 0 1-1 3 3 0 0 0-3-3h-1m0-3.05a2.5 2.5 0 1 0-2-4.45m.5 13.5h-7a1 1 0 0 1-1-1 3 3 0 0 1 3-3h3a3 3 0 0 1 3 3 1 1 0 0 1-1 1Zm-1-9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" />
-                </svg>
-
-            </div>
-
-        </div>
-        <div class="card bg-white shadow border-1 border-gray-200 p-4 rounded-xl flex flex-row justify-around">
-            <div>
-                <div class="text-sm font-semibold text-gray-500">Total Households</div>
-                <div class="text-2xl font-bold">{{ totalHouseholds }}</div>
-            </div>
-            <div>
-                <svg class="w-12 h-12 text-green-700 dark:text-white" aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5" />
-                </svg>
-
-            </div>
-
-        </div>
-        <div class="card bg-white shadow border-1 border-gray-200 p-4 rounded-xl flex flex-row justify-around">
-            <div>
-                <div class="text-sm font-semibold text-gray-500">Senior Citizens</div>
-                <div class="text-2xl font-bold">{{ seniorCitizens }}</div>
-            </div>
-
-            <div>
-                <svg class="w-12 h-12 text-yellow-500 dark:text-white" aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                </svg>
-
-            </div>
-
-        </div>
-        <div class="card bg-white shadow border-1 border-gray-200 p-4 rounded-xl flex flex-row justify-around">
-            <div>
-                <div class="text-sm font-semibold text-gray-500">PWDs</div>
-                <div class="text-2xl font-bold">{{ pwds }}</div>
-            </div>
-            <div>
-                <svg class="w-12 h-12 text-purple-400 dark:text-white" aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M15 9h3m-3 3h3m-3 3h3m-6 1c-.306-.613-.933-1-1.618-1H7.618c-.685 0-1.312.387-1.618 1M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm7 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" />
-                </svg>
-
-            </div>
-
-        </div>
-        <div class="card bg-white shadow border-1 border-gray-200 p-4 rounded-xl flex flex-row justify-around">
-            <div>
-                <div class="text-sm font-semibold text-gray-500">Pending Cases</div>
-                <div class="text-2xl font-bold">{{ pendingCases }}</div>
-            </div>
-            <div>
-                <svg class="w-12 h-12 text-orange-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                </svg>
-
-            </div>
-        </div>
-        <div class="card bg-white shadow border-1 border-gray-200 p-4 rounded-xl flex flex-row justify-around">
-            <div>
-                <div class="text-sm font-semibold text-gray-500">Resolved Cases</div>
-                <div class="text-2xl font-bold">{{ resolvedCases }}</div>
-            </div>
-            <div>
-                <svg class="w-12 h-12 text-teal-500 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M8.5 11.5 11 14l4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                </svg>
-
-            </div>
-        </div>
-
-
+      </RouterLink>
     </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div
+        v-for="chip in chips"
+        :key="chip.label"
+        class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-4 py-3"
+      >
+        <span class="text-[10px] font-black uppercase tracking-widest text-slate-500">{{ chip.label }}</span>
+        <span class="text-sm font-black text-slate-800">
+          {{ format(chip.value) }}
+          <span class="text-[10px] font-bold text-slate-400 ml-1">{{ chip.pct }}%</span>
+        </span>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
-const totalResidents = ref(8978);
-const totalHouseholds = ref(752);
-const seniorCitizens = ref(102);
-const pwds = ref(25);
-const pendingCases = ref(12);
-const resolvedCases = ref(38);
+import { computed } from 'vue'
+import { useDashboard } from '../../../composables/useDashboard'
+import { FLAG, percent } from '../../../composables/useChart'
+
+const { summary } = useDashboard()
+const format = (n) => (n ?? 0).toLocaleString()
+
+const ICONS = {
+  people:
+    'M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z',
+  home: 'm2.25 12 8.954-8.955a1.126 1.126 0 0 1 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25',
+  scale:
+    'M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0 0 12 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .522m-3-.522 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 0 1-2.031.352 5.988 5.988 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971Zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 0 1-2.031.352 5.989 5.989 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971Z',
+  doc: 'M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z'
+}
+
+const cards = computed(() => {
+  const s = summary.value
+  const t = s?.totals || {}
+  const b = s?.blotters || {}
+  const c = s?.certificates || {}
+  return [
+    {
+      label: 'Residents',
+      value: t.residents,
+      note: t.newResidents30d ? `+${t.newResidents30d} in the last 30 days` : 'No new residents in 30 days',
+      noteClass: t.newResidents30d ? 'text-emerald-600' : 'text-slate-400',
+      color: FLAG.blue,
+      icon: ICONS.people,
+      to: '/residents'
+    },
+    {
+      label: 'Households',
+      value: t.households,
+      note: `${format(t.families)} families`,
+      noteClass: 'text-slate-500',
+      color: FLAG.blueLight,
+      icon: ICONS.home,
+      to: '/households'
+    },
+    {
+      label: 'Active Blotter Cases',
+      value: b.active,
+      note: b.hearingsUpcoming ? `${b.hearingsUpcoming} upcoming hearing(s)` : `${format(b.vawc)} VAWC on record`,
+      noteClass: b.active ? 'text-secondary' : 'text-slate-400',
+      color: FLAG.red,
+      icon: ICONS.scale,
+      to: '/regular-blotter'
+    },
+    {
+      label: 'Certificates This Month',
+      value: c.thisMonth,
+      note: `${format(c.total)} issued in total`,
+      noteClass: 'text-slate-500',
+      color: FLAG.gold,
+      icon: ICONS.doc,
+      to: '/issued-docs'
+    }
+  ]
+})
+
+const chips = computed(() => {
+  const t = summary.value?.totals || {}
+  const total = t.residents || 0
+  return [
+    { label: 'Registered Voters', value: t.voters, pct: percent(t.voters || 0, total) },
+    { label: 'Senior Citizens', value: t.seniors, pct: percent(t.seniors || 0, total) },
+    { label: 'PWD', value: t.pwd, pct: percent(t.pwd || 0, total) },
+    { label: '4Ps Beneficiaries', value: t.fourPs, pct: percent(t.fourPs || 0, total) }
+  ]
+})
 </script>

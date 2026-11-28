@@ -1,4 +1,5 @@
 import { app, shell, BrowserWindow, ipcMain } from 'electron'
+import { config } from "dotenv"
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
@@ -6,6 +7,21 @@ import './database.js'
 import './ipcHandlers/users.js'
 import './ipcHandlers/residents.js'
 import './ipcHandlers/certifications.js'
+import './ipcHandlers/blotter.js'
+import './ipcHandlers/permit.js'
+import './ipcHandlers/remarks.js'
+import './ipcHandlers/dashboard.js'
+import './ipcHandlers/unit.js'
+import { addLog } from './ipcHandlers/logs.js'
+import './ipcHandlers/logs.js'
+import './ipcHandlers/print.js'
+import './ipcHandlers/treasury.js'
+import './ipcHandlers/pets.js'
+import './ipcHandlers/disclosure.js'
+
+config()
+
+global.addLog = addLog
 
 
 function createWindow() {
@@ -15,7 +31,8 @@ function createWindow() {
     height: 800,
     show: false,
     autoHideMenuBar: true,
-    ...(process.platform === 'linux' ? { icon } : {}),
+    icon,
+    title: 'Barangay Information System',
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false
@@ -27,6 +44,10 @@ function createWindow() {
   })
 
   mainWindow.webContents.setWindowOpenHandler((details) => {
+
+    if (details.url.startsWith("blob:")) {
+      return { action: "allow" }
+    }
     shell.openExternal(details.url)
     return { action: 'deny' }
   })
@@ -45,7 +66,7 @@ function createWindow() {
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
   // Set app user model id for windows
-  electronApp.setAppUserModelId('com.electron')
+  electronApp.setAppUserModelId('com.barangay.bis')
 
   // Default open or close DevTools by F12 in development
   // and ignore CommandOrControl + R in production.

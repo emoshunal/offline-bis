@@ -1,8 +1,8 @@
 import { ipcMain, BrowserWindow, dialog, app } from "electron";
+import { addLog } from './logs'
 import db from "../database";
 import * as fs from 'fs';
 import path from 'path';
-
 
 ipcMain.handle('print-to-pdf', async (event, options = {}) => {
     try {
@@ -22,7 +22,7 @@ ipcMain.handle('print-to-pdf', async (event, options = {}) => {
         };
 
         const data = await win.webContents.printToPDF(pdfOptions);
-        await fs.writeFile(filePath, data);
+        await fs.promises.writeFile(filePath, data);
         return { canceled: false, filePath };
     } catch (err) {
         console.error('print-to-pdf error', err);
@@ -192,15 +192,7 @@ ipcMain.handle('print-element-to-pdf', async (event, payload = {}) => {
 
 
 
-ipcMain.handle("certificate:print", async (event, data) => {
-    try {
-        const filePath = await generateCertificatePDF(data);
-        return { success: true, filePath };
-    } catch (error) {
-        console.error("Error generating certificate:", error);
-        return { success: false, error: error.message };
-    }
-});
+
 
 
 
@@ -216,7 +208,7 @@ ipcMain.handle("certification:add", async (event, { resident_id, certification_t
         };
         const prefix = prefixes[certification_type] || "GEN";
         const year = new Date().getFullYear();
-
+        
         const stmtLast = db.prepare(`
             SELECT control_number
             FROM certifications
@@ -242,11 +234,13 @@ ipcMain.handle("certification:add", async (event, { resident_id, certification_t
         const result = stmt.run(resident_id, purpose, issued_by_user_id, certification_type, control_number, date_issued);
 
         const residentStmt = db.prepare(`
-            SELECT resident_since, house_no_st, sitio, dob, marital_status
+            SELECT first_name, middle_name, last_name, resident_since, house_no_st, sitio, dob, marital_status
             FROM residents
             WHERE resident_id = ?
           `);
         const residentInfo = residentStmt.get(resident_id);
+        const fullName = `${residentInfo.first_name} ${residentInfo.middle_name ? residentInfo.middle_name + ' ' : ''}${residentInfo.last_name}`;
+        addLog(`ADD_CERTIFICATION `,`Issued ${certification_type} to ${fullName} for ${purpose}.`, result.lastInsertRowid, issued_by_user_id);
         return { success: true, id: result.lastInsertRowid, control_number, ...residentInfo }
     } catch (error) {
         console.error("Error adding certifications: ", error);
@@ -280,7 +274,7 @@ ipcMain.handle("certification:getAll", async (event, type = null) => {
             query += ` WHERE c.certification_type = ?`;
         }
 
-        query += ` ORDER BY c.date_issued DESC`;
+        query += ` ORDER BY c.created_at DESC, c.certification_id DESC`;
 
         const stmt = db.prepare(query);
         const result = type ? stmt.all(type) : stmt.all();
@@ -290,5 +284,17 @@ ipcMain.handle("certification:getAll", async (event, type = null) => {
         console.error("Error fetching certifications:", error);
         return { success: false, error: "Failed to fetch certifications" };
     }
+});
+
+ipcMain.handle("certification:edit", async(event, {cert_id, purpose}) => {
+
+    try {
+        const stmt = db.prepare("UPDATE certifications SET purpose = ? WHERE certification_id = ?");
+        const result = stmt.run(purpose, cert_id)
+        return { success: result.changes > 0};
+    }catch(err){
+        return { success: false, err: 'Failed to update purpose'}
+    }
+
 });
 

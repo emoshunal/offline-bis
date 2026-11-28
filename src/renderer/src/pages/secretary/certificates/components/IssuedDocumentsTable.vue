@@ -4,16 +4,13 @@
         <div class="flex items-end gap-3">
             <div class="flex flex-col">
                 <label class="text-xs text-gray-600 mb-1">From</label>
-                <input type="date" v-model="startDate"
-                    class="border border-gray-300 rounded-md px-2 py-1 text-sm focus:ring focus:ring-blue-300" />
+                <input type="date" v-model="startDate" class="rounded-md px-2 input input-sm text-sm" />
             </div>
             <div class="flex flex-col">
                 <label class="text-xs text-gray-600 mb-1">To</label>
-                <input type="date" v-model="endDate"
-                    class="border border-gray-300 rounded-md px-2 py-1 text-sm focus:ring focus:ring-blue-300" />
+                <input type="date" v-model="endDate" class="rounded-md px-2 input input-sm text-sm" />
             </div>
-            <button @click="clearDateRange"
-                class="h-[32px] px-3 text-sm bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-md transition-all">
+            <button @click="clearDateRange" class="rounded-md btn btn-sm btn-neutral btn-outline">
                 Clear
             </button>
         </div>
@@ -65,7 +62,9 @@
                     </ul>
                 </div>
             </template>
-
+            <span v-else-if="props.column.field === 'resident_name'" class="capitalize">
+                {{ props.row.resident_name }}
+            </span>
             <!-- Other columns -->
             <template v-else>
                 <span v-html="props.column.formatter
@@ -93,7 +92,7 @@ const searchQuery = ref("");
 
 // Table columns
 const columns = [
- 
+
     {
         label: "Full Name",
         field: "resident_name",
@@ -101,7 +100,7 @@ const columns = [
         filterOptions: { enabled: true, placeholder: "Search Name..." },
 
     },
-      {
+    {
         label: "Document Type",
         field: "certification_type",
         sortable: true,
@@ -109,7 +108,7 @@ const columns = [
             enabled: true,
             placeholder: 'Select type...',
             filterValue: '',
-            filterDropdownItems: ['Barangay Clearance','Certificate of Residency', 'Certificate of Indigency', 'Certificate of Good Moral', 'Certificate of Low Income', 'First Time Job Seeker'],
+            filterDropdownItems: ['Barangay Clearance', 'Certificate of Residency', 'Certificate of Indigency', 'Certificate of Good Moral', 'Certificate of Low Income', 'First Time Job Seeker'],
             filterDropdown: true
         }
     },
@@ -158,23 +157,22 @@ onMounted(async () => {
     await fetchCerts();
 });
 
-function gotoPrintPreview(row){
-    if(row){
+function gotoPrintPreview(row) {
+    if (row) {
         const data = {
             ...row
         }
 
         router.push({
-        path: "/certificate-preview-print",
-        query: { data: encodeURIComponent(JSON.stringify(data)) },
-      });
+            path: "/certificate-preview-print",
+            query: { data: encodeURIComponent(JSON.stringify(data)) },
+        });
     }
 }
 
 </script>
 <style scoped>
-table{
+table {
     overflow-y: visible !important;
 }
 </style>
-

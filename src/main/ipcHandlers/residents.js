@@ -1,10 +1,11 @@
 import { ipcMain } from 'electron'
+import { addLog } from './logs'
 import db from '../database'
 
 // ipcMain.handle("household:getAll", async () => {
 //   try {
 //     const query = `
-//       SELECT 
+//       SELECT
 //         h.household_id,
 //         h.housing_type,
 //         h.ownership_status,
@@ -49,13 +50,14 @@ import db from '../database'
 //     return [];
 //   }
 // });
-ipcMain.handle("household:getById", async (event, householdId) => {
+ipcMain.handle('household:getById', async (event, householdId) => {
   try {
     const query = `
       SELECT 
         h.household_id,
         h.housing_type,
         h.ownership_status,
+        h.water_system_status,
         h.household_head_id,
         json_group_array(
           json_object(
@@ -87,29 +89,29 @@ ipcMain.handle("household:getById", async (event, householdId) => {
       LEFT JOIN families f ON f.household_id = h.household_id
       WHERE h.household_id = ?
       GROUP BY h.household_id;
-    `;
+    `
 
-    const row = db.prepare(query).get(householdId); // ✅ Use .get() for a single result
-    if (!row) return null;
+    const row = db.prepare(query).get(householdId) // ✅ Use .get() for a single result
+    if (!row) return null
 
     return {
       ...row,
       families: JSON.parse(row.families || '[]')
-    };
+    }
   } catch (error) {
-    console.error("Error fetching household by ID:", error);
-    return null;
+    console.error('Error fetching household by ID:', error)
+    return null
   }
-});
+})
 
-
-ipcMain.handle("household:getAll", async () => {
+ipcMain.handle('household:getAll', async () => {
   try {
     const query = `
       SELECT 
         h.household_id,
         h.housing_type,
         h.ownership_status,
+        h.water_system_status,
         h.household_head_id,
         json_group_array(
           json_object(
@@ -124,8 +126,8 @@ ipcMain.handle("household:getAll", async () => {
                   'last_name', r.last_name,
                   'middle_name', r.middle_name,
                   'gender', r.gender,
-                  'age', r.age,
                   'dob', r.dob,
+                  'benefits', r.benefits,
                   'household_type', r.household_type,
                   'family_type', r.family_type,
                   'relationship_to_household_head', r.relationship_to_household_head,
@@ -140,34 +142,27 @@ ipcMain.handle("household:getAll", async () => {
       FROM households h
       LEFT JOIN families f ON f.household_id = h.household_id
       GROUP BY h.household_id;
-    `;
+    `
 
-    const rows = db.prepare(query).all();
-    return rows.map(row => ({
+    const rows = db.prepare(query).all()
+    return rows.map((row) => ({
       ...row,
       families: JSON.parse(row.families || '[]')
-    }));
+    }))
   } catch (error) {
-    console.error(error);
-    return [];
+    console.error(error)
+    return []
   }
-});
+})
 
-
-ipcMain.handle('household:search', async (event, query) => {
+ipcMain.handle('resident:search', async (event, query) => {
   try {
     const stmt = db.prepare(`SELECT 
-            h.household_id,
-            h.housing_type,
-            h.ownership_status,
-            r.resident_id AS household_head_id,
-            r.first_name || ' ' || r.middle_name || ' ' || r.last_name AS household_head_name,
-            r.gender,
-            r.age,
-            r.sitio,
-            r.phone
-            FROM households h
-            JOIN residents r ON r.resident_id = h.household_head_id WHERE r.first_name || ' ' || r.middle_name || ' ' || r.last_name LIKE ? LIMIT 5;
+            r.resident_id,
+            r.first_name || ' ' || IFNULL(NULLIF(r.middle_name, '') || ' ', '') || r.last_name AS resident_name,
+            IFNULL(r.house_no_st || ', ', '') || IFNULL(r.sitio, '') AS address,
+            r.phone AS pn
+            FROM residents r WHERE r.first_name || ' ' || IFNULL(NULLIF(r.middle_name, '') || ' ', '') || r.last_name LIKE ? LIMIT 5;
             `)
 
     const residents = stmt.all(`%${query}%`)
@@ -177,21 +172,72 @@ ipcMain.handle('household:search', async (event, query) => {
     return { success: false, error: 'Failed to search for residents' }
   }
 })
+
+ipcMain.handle('household:search', async (event, query) => {
+  try {
+    const stmt = db.prepare(`SELECT 
+            h.household_id,
+            h.housing_type,
+            h.ownership_status,
+            r.resident_id AS household_head_id,
+            r.first_name || ' ' || IFNULL(NULLIF(r.middle_name, '') || ' ', '') || r.last_name AS household_head_name,
+            r.gender,
+            r.age,
+            r.sitio,
+            r.phone
+            FROM households h
+            JOIN residents r ON r.resident_id = h.household_head_id WHERE r.first_name || ' ' || IFNULL(NULLIF(r.middle_name, '') || ' ', '') || r.last_name LIKE ? LIMIT 5;
+            `)
+
+    const residents = stmt.all(`%${query}%`)
+    return { success: true, residents }
+  } catch (err) {
+    console.error('Error searching for residents: ', err)
+    return { success: false, error: 'Failed to search for residents' }
+  }
+})
+
+ipcMain.handle('family:getFamily', async (event, residentId) => {
+  try {
+    const stmt = db.prepare(`
+      SELECT 
+        r.resident_id,
+        r.first_name || ' ' || IFNULL(NULLIF(r.middle_name, '') || ' ', '') || r.last_name AS full_name,
+        r.gender,
+        r.dob,
+        r.phone,
+        r.family_type,
+        r.relationship_to_family_head
+      FROM residents r
+      WHERE r.family_id = (
+        SELECT family_id 
+        FROM residents 
+        WHERE resident_id = ?
+      );
+    `)
+    const members = stmt.all(residentId)
+    return { success: true, residents: members }
+  } catch (error) {
+    console.error('Error getting family members:', error)
+    return { success: false, error: error.message }
+  }
+})
+
 ipcMain.handle('family:search', async (event, query) => {
   try {
     const stmt = db.prepare(
-        `SELECT 
+      `SELECT 
         f.family_id,
                 f.household_id,
                 r.resident_id AS family_head_id,
-                r.first_name || ' ' || r.middle_name || ' ' || r.last_name AS family_head_name,
+                r.first_name || ' ' || IFNULL(NULLIF(r.middle_name, '') || ' ', '') || r.last_name AS family_head_name,
                 r.gender,
                 r.age,
                 r.sitio,
                 r.phone
         FROM families f
         JOIN residents r ON r.resident_id = f.family_head_id
-        WHERE r.first_name || ' ' || r.middle_name || ' ' || r.last_name
+        WHERE r.first_name || ' ' || IFNULL(NULLIF(r.middle_name, '') || ' ', '') || r.last_name
         LIKE ? LIMIT 5`
     )
     const residents = stmt.all(`%${query}%`)
@@ -221,9 +267,18 @@ ipcMain.handle('resident:getAllRecords', async () => {
             r.income,
             r.age,
             r.dob,
+            r.pob,
+            r.citizenship,
+            r.pwd,
+            r.voter,
+            r.vaccination_status,
+            r.benefits,
+            r.household_type,
+            r.family_type,
             r.relationship_to_household_head,
             r.relationship_to_family_head,
             r.tags,
+            r.created_at,
             h.household_id,
             f.family_id,
             h.housing_type,
@@ -288,6 +343,9 @@ ipcMain.handle('resident:add', async (event, data) => {
       added_by_user_id,
       housing_type,
       ownership_status,
+      vaccination_status,
+      water_system_status,
+      benefits,
       tags
     } = data
 
@@ -300,10 +358,10 @@ ipcMain.handle('resident:add', async (event, data) => {
       if (household_type === 'Head') {
         const result = db
           .prepare(
-            `INSERT INTO households (housing_type, ownership_status)
-             VALUES (?, ?)`
+            `INSERT INTO households (housing_type, ownership_status, water_system_status)
+             VALUES (?, ?, ?)`
           )
-          .run(housing_type, ownership_status)
+          .run(housing_type, ownership_status, water_system_status)
         household_id = result.lastInsertRowid
       }
 
@@ -318,6 +376,7 @@ ipcMain.handle('resident:add', async (event, data) => {
         family_id = result.lastInsertRowid
       }
 
+
       // 👤 Insert the resident
       const residentInsert = db
         .prepare(
@@ -327,14 +386,14 @@ ipcMain.handle('resident:add', async (event, data) => {
             residency_status, residency_status_other, resident_since,
             house_no_st, sitio, phone, soi, income, household_type, family_type,
             relationship_to_household_head, relationship_to_family_head,
-            added_by_user_id, tags
+            added_by_user_id, tags, vaccination_status, benefits
           ) VALUES (
             @household_id, @family_id, @first_name, @last_name, @middle_name, @suffix,
             @age, @dob, @gender, @pob, @citizenship, @marital_status, @pwd, @voter,
             @residency_status, @residency_status_other, @resident_since,
             @house_no_st, @sitio, @phone, @soi, @income, @household_type, @family_type,
             @relationship_to_household_head, @relationship_to_family_head,
-            @added_by_user_id, @tags
+            @added_by_user_id, @tags, @vaccination_status, @benefits
           )`
         )
         .run({
@@ -365,7 +424,9 @@ ipcMain.handle('resident:add', async (event, data) => {
           relationship_to_household_head,
           relationship_to_family_head,
           added_by_user_id,
-          tags
+          tags,
+          vaccination_status,
+          benefits
         })
 
       const resident_id = residentInsert.lastInsertRowid
@@ -391,6 +452,12 @@ ipcMain.handle('resident:add', async (event, data) => {
     })
 
     const resident_id = transaction()
+    addLog(
+      `ADD_RESIDENT `,
+      `Added resident: ${[first_name, middle_name, last_name].filter(Boolean).join(' ')}`,
+      `${resident_id}`,
+      `${added_by_user_id}`
+    )
     return { success: true, resident_id }
   } catch (err) {
     console.error('Error inserting resident:', err)
@@ -398,3 +465,57 @@ ipcMain.handle('resident:add', async (event, data) => {
   }
 })
 
+ipcMain.handle('resident:delete', async (event, resident_id,currentUserId) => {
+  try {
+
+    const qry = db.prepare(
+      'SELECT first_name, middle_name, last_name FROM residents WHERE resident_id = ?'
+    )
+    const resident = qry.get(resident_id)
+
+    if (!resident) {
+      return { success: false, error: 'Resident not found' }
+    }
+
+
+    const stmt = db.prepare('DELETE FROM residents WHERE resident_id = ?')
+    const info = stmt.run(resident_id)
+
+
+    const { first_name, middle_name, last_name } = resident
+    addLog(
+      'DELETE_RESIDENT',
+      `Deleted resident: ${[first_name, middle_name, last_name].filter(Boolean).join(' ') || '#' + resident_id}`,
+      `${resident_id}`,
+      `${currentUserId}`
+    )
+
+
+    return { success: info.changes > 0 }
+  } catch (err) {
+    console.error('Error deleting resident: ', err)
+    return { success: false, error: 'Failed to delete resident' }
+  }
+})
+
+
+// ipcMain.handle('resident:delete', async (event, resident_id) => {
+//   try {
+//     const stmt = db.prepare('DELETE FROM residents WHERE resident_id = ?')
+//     const info = stmt.run(resident_id)
+//     const qry = db.prepare(
+//       'SELECT first_name, middle_name, last_name FROM residents WHERE resident_id = ?'
+//     )
+//     const { first_name, middle_name, last_name } = qry.get(resident_id)
+//     addLog(
+//       `DELETE_RESIDENT `,
+//       `DELETED RESIDENT : ${first_name} ${middle_name} ${last_name}`,
+//       `${resident_id}`,
+//       `${added_by_user_id}`
+//     )
+//     return { success: info.changes > 0 }
+//   } catch (err) {
+//     console.error('Error deleting resident: ', err)
+//     return { success: false, error: 'Failed to delete resident' }
+//   }
+// })

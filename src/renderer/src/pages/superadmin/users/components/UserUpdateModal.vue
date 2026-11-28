@@ -7,6 +7,11 @@
                     <Alert v-if="message" :message="message" :type="messageType" />
                     <div class="form-control">
                         <label for="" class="label">
+                            <span class="label-text">Full Name</span></label>
+                        <input type="text" v-model="fullname" placeholder="e.g. Juan Dela Cruz" class="input input-bordered">
+                    </div>
+                    <div class="form-control">
+                        <label for="" class="label">
                             <span class="label-text">Username</span></label>
                         <input type="text" v-model="username" placeholder="Enter username" class="input input-bordered">
                     </div>
@@ -20,9 +25,13 @@
                             <option value="Kagawad">Kagawad</option>
                         </select>
                     </div>
+                    <label class="label cursor-pointer justify-start gap-2">
+                        <input type="checkbox" v-model="reset_password" class="checkbox checkbox-sm checkbox-error" />
+                        <span class="label-text">Reset password to default (barangay)</span>
+                    </label>
                 </div>
                 <div class="modal-action">
-                    <button class="btn btn-accent">Save</button>
+                    <button class="btn btn-primary">Save</button>
                     <button class="btn" type="button" @click="close()">Close</button>
                 </div>
             </div>
@@ -45,6 +54,8 @@ const messageType = ref('');
 const userId = ref(null);
 const user_role = ref('');
 const username = ref('');
+const fullname = ref('');
+const reset_password = ref(false);
 
 
 const open = (user) => {
@@ -52,6 +63,8 @@ const open = (user) => {
     if (user) {
         userId.value = user.user_id;
         username.value = user.username;
+        fullname.value = user.fullname || '';
+        reset_password.value = false;
         user_role.value = user.user_role;
  
 
@@ -68,6 +81,7 @@ const resetForm = () => {
     message.value = '';
     messageType.value = '';
     username.value = '';
+    fullname.value = '';
     user_role.value = '';
 }
 
@@ -78,7 +92,9 @@ const handleUpdateUser = async () => {
             await updateUser({
                 user_id: userId.value,
                 username: username.value,
-                user_role: user_role.value
+                user_role: user_role.value,
+                fullname: fullname.value,
+                reset_password: reset_password.value
             });
             message.value = 'User updated successfully';
             messageType.value = 'success';

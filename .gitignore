@@ -4,3 +4,10 @@ out
 .DS_Store
 .eslintcache
 *.log*
+
+# Local barangay configuration (names, officials) — not for version control
+.env
+.env.local
+
+# Local DB backups created by scripts/reset-passwords.js
+*.bak-*

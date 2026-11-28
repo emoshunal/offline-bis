@@ -7,6 +7,11 @@
                       <Alert v-if="message" :message="message" :type="messageType"/>
             <div class="form-control">
                         <label for="" class="label">
+                            <span class="label-text">Full Name</span></label>
+                        <input type="text" v-model="fullname" placeholder="e.g. Juan Dela Cruz" class="input input-bordered">
+                    </div>
+                    <div class="form-control">
+                        <label for="" class="label">
                             <span class="label-text">Username</span></label>
                         <input type="text" v-model="username" placeholder="Enter username" class="input input-bordered">
                     </div>
@@ -29,7 +34,7 @@
                     </div>
                 </div>
                 <div class="modal-action">
-                    <button class="btn btn-accent">Save</button>
+                    <button class="btn btn-primary">Save</button>
                     <button class="btn" type="button"  @click="close()">Close</button>
                 </div>
             </div>
@@ -51,6 +56,7 @@ const message = ref('');
 const messageType = ref('');
 const user_role = ref('');
 const username = ref('');
+const fullname = ref('');
 const password = ref('');
 
 const open = () => {
@@ -66,6 +72,7 @@ const resetForm = () => {
    // message.value = '';
   //  messageType.value = '';
     username.value = '';
+    fullname.value = '';
     password.value = '';
     user_role.value = '';
 }
@@ -75,6 +82,7 @@ const handleSaveUser = async() => {
         await saveUser({
         username: username.value,
         password: password.value,
+        fullname: fullname.value,
         user_role: user_role.value
    });
     

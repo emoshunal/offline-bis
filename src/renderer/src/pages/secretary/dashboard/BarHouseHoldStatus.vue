@@ -1,65 +1,91 @@
 <template>
-    <div class="card bg-white shadow p-4 h-96">
-        <h2 class="text-lg font-semibold mb-2">Household Status</h2>
-        <canvas id="householdStatusChart"></canvas>
-       
+  <div class="card bg-white border border-slate-200 shadow-sm rounded-2xl h-full flex flex-col transition-all hover:shadow-md">
+    <div class="p-5 border-b border-slate-50 flex items-center justify-between bg-slate-50/30">
+      <div>
+        <h3 class="text-sm font-black text-slate-700 uppercase tracking-tight">Households by Tenure</h3>
+        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+          Ownership status per {{ unitLabel }}
+        </p>
+      </div>
+      <span class="text-[10px] font-black text-slate-500">{{ totalHouseholds.toLocaleString() }} households</span>
     </div>
+
+    <div class="p-6 flex-1 min-h-[350px] relative">
+      <canvas ref="canvas"></canvas>
+      <p v-if="!totalHouseholds" class="absolute inset-0 grid place-items-center text-xs font-bold text-slate-400">
+        No households yet
+      </p>
+    </div>
+
+    <div class="px-5 py-3 bg-slate-50/50 border-t border-slate-50 flex flex-wrap gap-x-6 gap-y-1 items-center">
+      <span class="text-[9px] font-black text-slate-400 uppercase">Water system:</span>
+      <span v-for="(count, level) in water" :key="level" class="text-[10px] font-bold text-slate-600">
+        {{ level }} <span class="text-slate-400">· {{ count }}</span>
+      </span>
+      <span v-if="!Object.keys(water).length" class="text-[10px] text-slate-400">No data</span>
+    </div>
+  </div>
 </template>
 
 <script setup>
-import { onMounted } from "vue";
-import { Chart, registerables } from "chart.js";
-Chart.register(...registerables);
+import { ref, computed } from 'vue'
+import { useDashboard } from '../../../composables/useDashboard'
+import { useChart, FLAG, tooltipStyle } from '../../../composables/useChart'
 
-onMounted(() => {
-    new Chart(document.getElementById("householdStatusChart"), {
-        type: "bar",
-        data: {
-            labels: ["Purok 1", "Purok 2", "Purok 3", "Purok 4", "Purok 5", "Purok 6", "Purok 7"],
-            datasets: [
-                {
-                    label: "Single-Parent",
-                    data: [144, 168, 132, 180, 108, 156, 166],
-                    backgroundColor: "#3b82f6"
-                },
-                {
-                    label: "Multi-Generational",
-                    data: [216, 252, 198, 270, 162, 234, 249],
-                    backgroundColor: "#f59e0b"
-                },
-                {
-                    label: "Single-Person",
-                    data: [96, 112, 88, 120, 72, 104, 111],
-                    backgroundColor: "#10b981"
-                },
-                {
-                    label: "Nuclear Family",
-                    data: [480, 560, 440, 600, 360, 520, 553],
-                    backgroundColor: "#f43f5e"
-                },
-                {
-                    label: "Extended Family",
-                    data: [180, 210, 165, 225, 135, 195, 207],
-                    backgroundColor: "#f472b6"
-                },
-                {
-                    label: "Other",
-                    data: [84, 98, 77, 105, 63, 91, 97],
-                    backgroundColor: "#fbbf24"
-                }
-            ]
-        },
+const { summary } = useDashboard()
+const canvas = ref(null)
 
-        options: {
+const COLORS = {
+  Owned: FLAG.blue,
+  Renting: FLAG.blueLight,
+  'Rent-Free': FLAG.gold,
+  'Informal Settler': FLAG.red,
+  'Other / Not set': FLAG.slate
+}
+
+const unitLabel = computed(() => summary.value?.unitLabel || 'Sitio')
+const tenure = computed(() => summary.value?.householdTenure || { groups: [], sitios: [] })
+const water = computed(() => summary.value?.water || {})
+const totalHouseholds = computed(() =>
+  tenure.value.sitios.reduce((a, s) => a + Object.values(s.counts).reduce((x, y) => x + y, 0), 0)
+)
+
+useChart(
+  canvas,
+  () =>
+    totalHouseholds.value
+      ? {
+          type: 'bar',
+          data: {
+            labels: tenure.value.sitios.map((s) => s.name),
+            datasets: tenure.value.groups
+              .map((g) => ({
+                label: g,
+                data: tenure.value.sitios.map((s) => s.counts[g]),
+                backgroundColor: COLORS[g],
+                borderRadius: 3
+              }))
+              .filter((d) => d.data.some((v) => v > 0))
+          },
+          options: {
+            indexAxis: 'y',
             responsive: true,
-            plugins: { legend: { position: "top" } },
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                align: 'start',
+                labels: { boxWidth: 8, boxHeight: 8, usePointStyle: true, font: { size: 10, weight: '700' }, padding: 15 }
+              },
+              tooltip: tooltipStyle
+            },
             scales: {
-                x: { stacked: true },
-                y: { stacked: true, beginAtZero: true }
+              x: { stacked: true, grid: { display: false }, ticks: { precision: 0, font: { size: 10, weight: '600' } } },
+              y: { stacked: true, grid: { color: '#f1f5f9' }, ticks: { font: { size: 11, weight: '700' } } }
             }
+          }
         }
-    });
-});
-
-
+      : null,
+  summary
+)
 </script>

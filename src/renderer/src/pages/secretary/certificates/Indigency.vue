@@ -1,174 +1,81 @@
 <template>
-    <div class="pt-8">
-        <div class="breadcrumbs text-sm pb-8">
-            <ul>
-                <li style="font-family: satoshi;">
-                    <a>
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            class="h-4 w-4 stroke-current">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
-                        </svg>
-                        Home
-                    </a>
-                </li>
-                <li style="font-family: satoshi;">
-                    <a>
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            class="h-4 w-4 stroke-current">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
-                        </svg>
-                        Certificates
-                    </a>
-                </li>
-                <li style="font-family: satoshi;">
-                    <span class="inline-flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                            class="h-4 w-4 stroke-current">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
-                            </path>
-                        </svg>
-                        Issuance
-                    </span>
-                </li>
-            </ul>
+  <div class="p-8 min-h-screen bg-gray-50/50 dark:bg-gray-950">
+    
+    <header class="mb-10">
+      <nav class="flex items-center gap-2 mb-6 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">
+        <a href="#" class="hover:text-primary transition-colors">Home</a>
+        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m9 18 6-6-6-6"/></svg>
+        <a href="#" class="hover:text-primary transition-colors">Registry</a>
+        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m9 18 6-6-6-6"/></svg>
+        <span class="text-primary">Certificate Issuance</span>
+      </nav>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <h1 class="text-4xl font-black text-gray-900 dark:text-white tracking-tight uppercase">
+            Indigency <span class="text-primary">Certificate</span>
+          </h1>
+          <p class="text-xs font-bold text-gray-500 mt-2 max-w-md leading-relaxed">
+            Manage and issue official indigency certificates. Monitor all recorded releases and maintain digital audit trails.
+          </p>
         </div>
-        <div class="my-2 flex justify-between items-center">
-          
-            <button class="btn btn-accent btn-circle" @click="openModal"><svg
-                    class="w-4 h-4 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M5 12h14m-7 7V5" />
+
+        <div class="flex items-center gap-3">
+          <div class="hidden lg:flex flex-col items-end mr-6 border-r border-gray-200 pr-6">
+            <span class="text-[9px] font-black uppercase tracking-widest text-gray-400">Total Issued</span>
+            <span class="text-xl font-black text-gray-900 dark:text-white">1,284</span>
+          </div>
+
+          <button 
+            @click="openModal" 
+            class="btn h-14 px-8 bg-primary hover:bg-blue-800 border-none rounded-2xl shadow-xl shadow-blue-700/20 group transition-all"
+          >
+            <div class="flex items-center gap-3">
+              <div class="bg-white/20 p-1.5 rounded-lg group-hover:scale-110 transition-transform">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
-            </button>
-            <!-- <dialog ref="myModal" class="modal">
-                <div class="modal-box">
-                    <h3 class="text-lg font-bold">Certificate of Indigency Issuance</h3>
-                    <p class="text-sm text-gray-500 mb-4">
-                        Please fill out the required details to issue a certificate of indigency for the resident.
-                    </p>
-                    <div class="rounded-xl p-4">
-                        <form class="space-y-4">
-
-                      
-                            <div>
-                                <label class="label">
-                                    <span class="label-text">Resident Name</span>
-                                </label>
-                                <input type="text" @input="filterResidents" v-model="search"
-                                    placeholder="Type to search resident..." class="input input-bordered w-full" />
-
-                                <ul v-if="filtered.length"
-                                    class="border rounded mt-1 max-h-40 overflow-y-auto bg-white">
-                                    <li v-for="resident in filtered" :key="resident.id"
-                                        @click="selectResident(resident)" class="p-2 hover:bg-gray-100 cursor-pointer">
-                                        {{ resident.name }}
-                                    </li>
-                                </ul>
-
-                            </div>
-                            <div v-if="selectedResident" class="mt-4 flex gap-2">
-                                <label class="label">Tags: </label>
-
-                           
-                                <div v-if="selectedResident.tags && selectedResident.tags.length"
-                                    class="badge badge-warning">
-                                    <p class="my-2">
-                                        <span v-for="tag in selectedResident.tags" :key="tag">
-                                            {{ tag }}
-                                        </span>
-                                    </p>
-                                </div>
-
-                           
-                                <div v-else class="badge badge-success">
-                                    <p class="my-2">Eligible for the certificate</p>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="label">
-                                        <span class="label-text">Age</span>
-                                    </label>
-                                    <input type="number" placeholder="30" value="30" class="input input-bordered w-full"
-                                        disabled />
-                                </div>
-                                <div>
-                                    <label class="label">
-                                        <span class="label-text">Civil Status</span>
-                                    </label>
-                                    <input type="text" placeholder="30" value="Single"
-                                        class="input input-bordered w-full" disabled />
-                                </div>
-                            </div>
-
-                         
-                            <div>
-                                <label class="label">
-                                    <span class="label-text">Purpose</span>
-                                </label>
-                                <input type="text" placeholder="e.g. Job application"
-                                    class="input input-bordered w-full" />
-                            </div>
-
-                            <div>
-                                <label class="label">
-                                    <span class="label-text">Date Issued</span>
-                                </label>
-                                <input type="date" class="input input-bordered w-full" />
-                            </div>
-
-                            <div>
-                                <label class="label">
-                                    <span class="label-text">Certificate Control Number</span>
-                                </label>
-                                <input type="text" placeholder="CI-2025-001" value="CI-2025-001"
-                                    class="input input-bordered w-full" disabled />
-                            </div>
-                        </form>
-                    </div>
-                    <div class="modal-action ">
-                        <form method="dialog">
-                            <button class="btn btn-accent mr-2">Issue Clearance</button>
-                            <button class="btn">Close</button>
-                        </form>
-                    </div>
-                </div>
-            </dialog> -->
-
-           
-
+              </div>
+              <span class="text-white text-[11px] font-black uppercase tracking-widest">New Issuance</span>
+            </div>
+          </button>
         </div>
-        <!-- Resident Search -->
-        <!-- <div>
-      <label class="block mb-1 font-medium">Resident Name</label>
-      <input type="text" v-model="search" placeholder="Type to search..." class="w-full border rounded p-2"
-        @input="filterResidents" />
-      <ul v-if="filtered.length" class="border rounded mt-1 max-h-40 overflow-y-auto bg-white">
-        <li v-for="resident in filtered" :key="resident.id" @click="selectResident(resident)"
-          class="p-2 hover:bg-gray-100 cursor-pointer">
-          {{ resident.name }}
-        </li>
-      </ul>
-    </div> -->
+      </div>
+    </header>
 
-        <!-- Issued Clearances Table -->
+    <main class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
+      <CertificateOfIndigencyTable />
+    </main>
 
-     <CertificateOfIndigencyTable />
-
-    </div>
+    <footer class="mt-6 flex justify-between items-center px-4 text-[9px] font-black uppercase tracking-[0.2em] text-gray-400">
+      <div class="flex items-center gap-2">
+        <div class="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse"></div>
+        Database Connection Active
+      </div>
+      <div>© 2026 Barangay Digital Management System</div>
+    </footer>
+  </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import CertificateOfIndigencyTable from './components/CertificateOfIndigencyTable.vue'
+import CertificateOfIndigencyTable from './components/CertificateOfIndigencyTable.vue';
 
-const myModal = ref(null)
-
+// Since the table is in a child component, usually the "New Issuance" 
+// modal state is handled via an Event Bus or a shared ref in a parent store.
 const openModal = () => {
-    myModal.value?.showModal()
+  // Logic to trigger the New Issuance Modal
+  // e.g., modalRef.value?.showModal()
 }
 </script>
+
+<style scoped>
+/* Ensure the Satoshi font is applied across the whole view */
+div, a, button, h1, p {
+  font-family: 'Satoshi', sans-serif !important;
+}
+
+.font-black {
+  font-weight: 900;
+}
+</style>

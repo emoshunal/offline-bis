@@ -1,6 +1,66 @@
 /* @import './base.css'; */
 @import "tailwindcss";
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes: pilipinas --default;
+}
+
+/* ------------------------------------------------------------------
+   "Pilipinas" theme: colours of the Philippine flag
+   Blue  #0038A8 (peace, truth, justice)
+   Red   #CE1126 (patriotism, valor)
+   Gold  #FCD116 (sun and stars: liberty, democracy)
+------------------------------------------------------------------- */
+@plugin "daisyui/theme" {
+  name: "pilipinas";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f5fb;
+  --color-base-300: #e3e8f4;
+  --color-base-content: #0f1b3d;
+
+  --color-primary: #0038a8;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ce1126;
+  --color-secondary-content: #ffffff;
+  --color-accent: #fcd116;
+  --color-accent-content: #1f1a00;
+  --color-neutral: #0b1f4d;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #2563eb;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #e0a800;
+  --color-warning-content: #1f1a00;
+  --color-error: #ce1126;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.75rem;
+  --radius-field: 0.6rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@theme {
+  --color-flag-blue: #0038a8;
+  --color-flag-red: #ce1126;
+  --color-flag-gold: #fcd116;
+  --color-flag-navy: #0b1f4d;
+}
+
+/* Thin blue / red / gold band used on headers and the login screen */
+.flag-stripe {
+  height: 4px;
+  background: linear-gradient(90deg, #0038a8 0 33.33%, #ce1126 33.33% 66.66%, #fcd116 66.66% 100%);
+}
 
 
 @font-face {
@@ -25,10 +85,28 @@
   src: url('./Fonts/WEB/fonts/Satoshi-Medium.ttf');
 }
 
-
-.router-link-active svg {
-  @apply text-primary-content;
+.nav-link {
+  @apply relative flex items-center gap-3 px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-white/70 rounded-xl transition-all duration-200 hover:bg-white/10 hover:text-white;
 }
+
+.nav-link-active {
+  @apply bg-white text-primary shadow-lg shadow-black/20 hover:bg-white hover:text-primary;
+}
+
+.nav-link-active::before {
+  content: '';
+  @apply absolute -left-4 top-2 bottom-2 w-1 rounded-r-full bg-accent;
+}
+
+.sub-link {
+  @apply block px-3 py-1.5 text-[10px] font-bold text-white/60 uppercase tracking-widest rounded-lg transition-all hover:text-white hover:bg-white/10;
+}
+
+.sub-link.router-link-active {
+  @apply text-accent bg-white/10;
+}
+
+
 
 body {
   font-family: 'satoshi', sans-serif;
