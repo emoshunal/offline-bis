@@ -59,25 +59,7 @@
       </ul>
     </div>
     <div class="my-2 flex justify-between items-center">
-      <button class="btn btn-accent btn-circle" @click="openAdd">
-        <svg
-          class="w-4 h-4 text-foreground dark:text-white"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          fill="none"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M5 12h14m-7 7V5"
-          />
-        </svg>
-      </button>
+      <Button size="sm" @click="openAdd"><Plus class="size-4" /> New Business Permit</Button>
     </div>
     <div v-if="openModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
       <div class="bg-white rounded-lg w-full max-w-lg p-6 relative">
@@ -189,6 +171,8 @@
 
 <script setup>
 import { ref, reactive, toRaw } from 'vue'
+import { Plus } from 'lucide-vue-next'
+import { Button } from '../../../components/ui'
 import BusinessPermitTable from './components/BusinessPermitTable.vue'
 import Snackbar from '../../../components/Snackbar.vue'
 import { usePermit } from '../../../composables/usePermit'

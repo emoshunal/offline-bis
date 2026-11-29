@@ -287,3 +287,270 @@
   .file-input { padding: 0; }
   .file-input::file-selector-button { height: 100%; margin-right: 0.75rem; padding-inline: 1rem; border: none; background: var(--muted); color: var(--foreground); font-weight: 600; cursor: pointer; }
 }
+
+/* ==================================================================
+   Shared data-table styling (matches the Resident Masterlist design).
+   Use on any table rendered inside <DataTableShell>.
+================================================================== */
+@layer components {
+  .dt-th {
+    border-bottom: 1px solid var(--border-hair);
+    background: color-mix(in srgb, var(--muted) 60%, transparent);
+    padding: 1rem 1.25rem;
+    text-align: left;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted-foreground);
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
+  }
+  .dt-th-right { text-align: right; }
+  .dt-th-sortable { cursor: pointer; user-select: none; transition: color .15s; }
+  .dt-th-sortable:hover { color: var(--primary-solid); }
+
+  .dt-td {
+    border-bottom: 1px solid color-mix(in srgb, var(--border-hair) 70%, transparent);
+    padding: 0.75rem 1.25rem;
+    vertical-align: middle;
+  }
+  .dt-td-right { text-align: right; }
+
+  .dt-row { transition: background-color .15s; }
+  .dt-row:hover { background: color-mix(in srgb, var(--subtle) 60%, transparent); }
+
+  /* avatar-style initial chip used in the resident table */
+  .dt-initial {
+    display: grid; place-items: center;
+    width: 2rem; height: 2rem;
+    border-radius: var(--radius);
+    background: var(--subtle);
+    color: var(--primary-solid);
+    font-size: 0.75rem; font-weight: 900; text-transform: uppercase;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border-hair); border-radius: 10px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--input); }
+}
+
+/* ==================================================================
+   vue-good-table theme — restyled to match the Resident Masterlist
+   design so every table in the app looks the same.
+================================================================== */
+.vgt-wrap { font-family: inherit; }
+.vgt-inner-wrap { box-shadow: none !important; border-radius: var(--radius-xl, 1rem); overflow: hidden; }
+
+/* Global search row */
+.vgt-global-search {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 0 0.75rem 0 !important;
+}
+.vgt-global-search__input { padding-left: 0 !important; }
+.vgt-global-search__input .input__icon { display: none; }
+.vgt-global-search__input input.vgt-input,
+.vgt-input, .vgt-select {
+  height: 2.25rem !important;
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--input) !important;
+  background: var(--card) !important;
+  color: var(--foreground) !important;
+  font-size: 0.8rem !important;
+  padding: 0.25rem 0.75rem !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  transition: border-color .2s, box-shadow .2s;
+}
+.vgt-input:focus, .vgt-select:focus {
+  outline: none !important;
+  border-color: color-mix(in srgb, var(--primary-solid) 60%, transparent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 15%, transparent) !important;
+}
+.vgt-input::placeholder { color: color-mix(in srgb, var(--muted-foreground) 70%, transparent) !important; }
+
+/* Table */
+table.vgt-table {
+  width: 100%;
+  border: none !important;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  background: var(--card);
+}
+table.vgt-table thead th,
+table.vgt-table th.vgt-row-header {
+  background: color-mix(in srgb, var(--muted) 60%, transparent) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border-hair) !important;
+  padding: 1rem 1.25rem !important;
+  text-align: left;
+  font-size: 0.625rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted-foreground) !important;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+table.vgt-table tbody td {
+  border: none !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-hair) 70%, transparent) !important;
+  padding: 0.75rem 1.25rem !important;
+  color: var(--foreground);
+  background: transparent !important;
+  vertical-align: middle;
+}
+table.vgt-table tbody tr { transition: background-color .15s; }
+table.vgt-table tbody tr:hover { background: color-mix(in srgb, var(--subtle) 60%, transparent) !important; }
+/* kill zebra striping for a cleaner look */
+table.vgt-table tbody tr:nth-child(even) { background: transparent; }
+
+/* Sort indicators */
+table.vgt-table th.sortable button { opacity: 0.45; }
+table.vgt-table th.sortable.sorting-asc button,
+table.vgt-table th.sortable.sorting-desc button { opacity: 1; }
+table.vgt-table th.sortable.sorting-asc,
+table.vgt-table th.sortable.sorting-desc { color: var(--primary-solid) !important; }
+table.vgt-table th.sortable:hover { color: var(--primary-solid) !important; cursor: pointer; }
+
+/* Column filter row */
+table.vgt-table thead tr.vgt-filter-row th { background: var(--card) !important; padding: 0.5rem 1rem !important; }
+
+/* Footer / pagination */
+.vgt-wrap__footer {
+  border: none !important;
+  border-top: 1px solid var(--border-hair) !important;
+  background: transparent !important;
+  padding: 0.75rem 1.25rem !important;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.vgt-wrap__footer .footer__row-count__label,
+.vgt-wrap__footer .footer__navigation__info,
+.vgt-wrap__footer .footer__row-count { color: var(--muted-foreground) !important; font-size: 0.75rem !important; }
+.vgt-wrap__footer .footer__navigation__page-btn {
+  color: var(--foreground) !important;
+  font-weight: 600;
+  border-radius: var(--radius);
+  padding: 0.35rem 0.75rem;
+  transition: background-color .15s, color .15s;
+}
+.vgt-wrap__footer .footer__navigation__page-btn:not(.disabled):hover {
+  background: var(--subtle) !important;
+  color: var(--primary-solid) !important;
+}
+.vgt-wrap__footer .footer__navigation__page-btn.disabled { opacity: 0.4; }
+.vgt-wrap__footer .footer__navigation__page-btn .chevron.left::after { border-right-color: currentColor; }
+.vgt-wrap__footer .footer__navigation__page-btn .chevron.right::after { border-left-color: currentColor; }
+
+/* Empty state */
+.vgt-text-disabled, #vgt-table .vgt-left-align.vgt-text-disabled {
+  color: var(--muted-foreground) !important;
+  font-style: normal;
+  padding: 3rem 0 !important;
+}
+
+/* ==================================================================
+   .table — matches the Resident Masterlist design. This is what the
+   removed DaisyUI plugin used to provide; every `class="table"` in the
+   app renders through here now.
+================================================================== */
+@layer components {
+  .table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+    color: var(--foreground);
+    text-align: left;
+  }
+  .table > thead { position: relative; }
+  .table > thead > tr > th,
+  .table thead th {
+    background: color-mix(in srgb, var(--muted) 60%, transparent);
+    border-bottom: 1px solid var(--border-hair);
+    padding: 1rem 1.25rem;
+    text-align: left;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .table > tbody > tr > td,
+  .table tbody td {
+    border-bottom: 1px solid color-mix(in srgb, var(--border-hair) 70%, transparent);
+    padding: 0.75rem 1.25rem;
+    vertical-align: middle;
+  }
+  .table > tbody > tr { transition: background-color .15s; }
+  .table > tbody > tr:hover { background: color-mix(in srgb, var(--subtle) 60%, transparent); }
+  .table > tbody > tr:last-child > td { border-bottom: none; }
+  .table > tfoot > tr > th,
+  .table tfoot th {
+    border-top: 1px solid var(--border-hair);
+    padding: 0.75rem 1.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--foreground);
+    text-align: left;
+  }
+
+  /* Sizes */
+  .table-xs th, .table-xs td { padding: 0.35rem 0.6rem; font-size: 0.75rem; }
+  .table-sm th, .table-sm td { padding: 0.5rem 0.85rem; }
+  .table-md th, .table-md td { padding: 0.75rem 1.25rem; }
+  .table-lg th, .table-lg td { padding: 1rem 1.5rem; }
+
+  /* Zebra kept subtle so it reads like the resident table */
+  .table-zebra > tbody > tr:nth-child(even) { background: color-mix(in srgb, var(--muted) 30%, transparent); }
+  .table-zebra > tbody > tr:nth-child(even):hover { background: color-mix(in srgb, var(--subtle) 60%, transparent); }
+
+  /* Pinned/sticky header support */
+  .table .sticky, .table thead.sticky th { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(4px); }
+}
+
+/* ---- Remaining component classes (radio, collapse, link, variants) ---- */
+@layer components {
+  .radio {
+    appearance: none; width: 1.15rem; height: 1.15rem; border-radius: 9999px;
+    border: 1.5px solid var(--input); background: var(--card); cursor: pointer;
+    display: inline-grid; place-content: center; transition: border-color .15s;
+  }
+  .radio:checked { border-color: var(--primary-solid); border-width: 2px; }
+  .radio:checked::after { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 9999px; background: var(--primary-solid); }
+  .radio-accent:checked { border-color: var(--gold); }
+  .radio-accent:checked::after { background: var(--gold); }
+
+  .collapse { position: relative; display: grid; overflow: hidden; border-radius: var(--radius); }
+  .collapse-title { padding: 0.875rem 1rem; font-weight: 600; cursor: pointer; }
+  .collapse-content { padding: 0 1rem 1rem; }
+  .collapse-arrow > .collapse-title::after {
+    content: ''; position: absolute; right: 1.25rem; top: 1.25rem;
+    width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--muted-foreground);
+    border-bottom: 2px solid var(--muted-foreground); transform: rotate(45deg); transition: transform .2s;
+  }
+  .collapse-open.collapse-arrow > .collapse-title::after,
+  details[open].collapse-arrow > .collapse-title::after { transform: rotate(225deg); }
+
+  .link { text-decoration-line: underline; text-underline-offset: 3px; cursor: pointer; }
+  .link-primary { color: var(--primary-solid); }
+  .link-hover { text-decoration-line: none; }
+  .link-hover:hover { text-decoration-line: underline; }
+
+  .btn-default { background: var(--muted); color: var(--foreground); }
+  .card-border { border: 1px solid var(--border-hair); }
+  .checkbox-error:checked { background: var(--destructive); border-color: var(--destructive); }
+  .checkbox-neutral:checked { background: var(--foreground); border-color: var(--foreground); }
+  .select-neutral { border-color: var(--input); }
+  .toggle-accent:checked { background: var(--gold); }
+  .kbd-xs { min-width: 1rem; font-size: 0.6rem; padding: 0 0.3rem; }
+  .textarea-md { min-height: 4rem; }
+  .dropdown-top .dropdown-content { bottom: 100%; top: auto; }
+  .dropdown-center .dropdown-content { left: 50%; transform: translateX(-50%); }
+  .dropdown-hover:hover .dropdown-content { display: block; }
+  .modal-bottom { place-items: end center; }
+}

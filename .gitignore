@@ -14,3 +14,7 @@ out
 
 # Claude Code agent skills (not part of this project)
 .agents/
+
+# Local credentials reference — never commit
+CREDENTIALS.local.md
+*.local.md

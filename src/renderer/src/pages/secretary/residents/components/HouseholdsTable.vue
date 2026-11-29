@@ -211,7 +211,7 @@
       </div>
 
       <div class="flex items-center gap-3">
-        <div class="text-sm text-muted">Page {{ page }} of {{ totalPages || 1 }}</div>
+        <div class="text-sm text-muted-foreground">Page {{ page }} of {{ totalPages || 1 }}</div>
 
         <label class="flex items-center gap-2 text-sm">
           <span>Show</span>
@@ -222,7 +222,7 @@
           </select>
         </label>
 
-        <div class="text-sm text-muted">Total households: {{ filteredCount }}</div>
+        <div class="text-sm text-muted-foreground">Total households: {{ filteredCount }}</div>
       </div>
     </div>
   </div>

@@ -26,9 +26,7 @@
       </div>
     </div>
 
-    <Card class="overflow-hidden animate-rise" style="animation-delay: 80ms">
-      <slot />
-    </Card>
+    <slot />
 
     <div class="flex justify-between items-center px-1 text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/70">
       <span class="flex items-center gap-2">
@@ -44,7 +42,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { ChevronRight, Plus } from 'lucide-vue-next'
-import { Card, Button } from '../../../../components/ui'
+import { Button } from '../../../../components/ui'
 import { useCertifications } from '../../../../composables/useCertifications'
 import IssueCertificateFlow from './IssueCertificateFlow.vue'
 
