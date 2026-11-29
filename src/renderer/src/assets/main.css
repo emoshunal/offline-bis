@@ -1,15 +1,11 @@
 /* @import './base.css'; */
 @import "tailwindcss";
 @import "tw-animate-css";
-@plugin "daisyui" {
-  themes: pilipinas --default;
-}
+@import "./ui-compat.css";
 
 /* ==================================================================
-   shadcn-vue design tokens (added alongside DaisyUI during migration).
-   New UI components (src/components/ui/*) use these; they are additive
-   and do not override DaisyUI's primary/secondary/accent, so screens
-   not yet migrated keep rendering exactly as before.
+   shadcn-vue design tokens. DaisyUI has been removed; component classes
+   are provided by ui-compat.css and the color utilities below.
 ================================================================== */
 :root {
   --background: #f6f8fd;
@@ -36,6 +32,30 @@
 }
 
 @theme inline {
+  /* Flag palette — replaces the DaisyUI theme tokens so existing
+     bg-primary / bg-base-100 / text-base-content / bg-success utilities keep working. */
+  --color-primary: #0038a8;
+  --color-primary-content: #ffffff;
+  --color-primary-focus: #062c7d;
+  --color-secondary: #ce1126;
+  --color-secondary-content: #ffffff;
+  --color-accent: #e0a800;
+  --color-accent-content: #231c00;
+  --color-neutral: #0b1f4d;
+  --color-neutral-content: #ffffff;
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f5fb;
+  --color-base-300: #e3e8f4;
+  --color-base-content: #0f1b3d;
+  --color-info: #2563eb;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #e0a800;
+  --color-warning-content: #231c00;
+  --color-error: #ce1126;
+  --color-error-content: #ffffff;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -62,50 +82,6 @@
   --radius-sm: calc(var(--radius) - 4px);
 }
 
-/* ------------------------------------------------------------------
-   "Pilipinas" theme: colours of the Philippine flag
-   Blue  #0038A8 (peace, truth, justice)
-   Red   #CE1126 (patriotism, valor)
-   Gold  #FCD116 (sun and stars: liberty, democracy)
-------------------------------------------------------------------- */
-@plugin "daisyui/theme" {
-  name: "pilipinas";
-  default: true;
-  prefersdark: false;
-  color-scheme: light;
-
-  --color-base-100: #ffffff;
-  --color-base-200: #f3f5fb;
-  --color-base-300: #e3e8f4;
-  --color-base-content: #0f1b3d;
-
-  --color-primary: #0038a8;
-  --color-primary-content: #ffffff;
-  --color-secondary: #ce1126;
-  --color-secondary-content: #ffffff;
-  --color-accent: #fcd116;
-  --color-accent-content: #1f1a00;
-  --color-neutral: #0b1f4d;
-  --color-neutral-content: #ffffff;
-
-  --color-info: #2563eb;
-  --color-info-content: #ffffff;
-  --color-success: #15803d;
-  --color-success-content: #ffffff;
-  --color-warning: #e0a800;
-  --color-warning-content: #1f1a00;
-  --color-error: #ce1126;
-  --color-error-content: #ffffff;
-
-  --radius-selector: 0.75rem;
-  --radius-field: 0.6rem;
-  --radius-box: 1rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 1;
-  --noise: 0;
-}
 
 @theme {
   --color-flag-blue: #0038a8;
