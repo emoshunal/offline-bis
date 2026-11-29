@@ -554,3 +554,23 @@ table.vgt-table thead tr.vgt-filter-row th { background: var(--card) !important;
   .dropdown-hover:hover .dropdown-content { display: block; }
   .modal-bottom { place-items: end center; }
 }
+
+/* ---- Dropdown visibility (must outrank .menu's display:flex) ---- */
+@layer components {
+  .dropdown > .dropdown-content {
+    display: none;
+    position: absolute;
+    z-index: 50;
+  }
+  .dropdown:focus-within > .dropdown-content,
+  .dropdown:hover.dropdown-hover > .dropdown-content,
+  .dropdown.dropdown-open > .dropdown-content {
+    display: flex;
+    flex-direction: column;
+  }
+  /* placement */
+  .dropdown.dropdown-end > .dropdown-content { right: 0; left: auto; }
+  .dropdown.dropdown-left > .dropdown-content { right: 100%; left: auto; top: 0; }
+  .dropdown.dropdown-top > .dropdown-content { bottom: 100%; top: auto; }
+  .dropdown.dropdown-center > .dropdown-content { left: 50%; transform: translateX(-50%); }
+}
