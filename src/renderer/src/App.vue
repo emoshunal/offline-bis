@@ -1,15 +1,23 @@
 <template>
-  <div v-if="!hideSidebar" class="flex h-screen">
+  <div v-if="!hideSidebar" class="flex h-screen bg-background">
     <Sidebar />
-    <main class="flex-1 p-6 bg-base-200 overflow-auto">
+    <main class="flex-1 p-6 overflow-auto">
       <NavBar />
-      <router-view />
+      <router-view v-slot="{ Component }">
+        <Transition name="route-fade" mode="out-in">
+          <component :is="Component" :key="route.path" />
+        </Transition>
+      </router-view>
       <SnackBar ref="snackbarRef" />
     </main>
   </div>
 
   <div v-else>
-    <router-view />
+    <router-view v-slot="{ Component }">
+      <Transition name="route-fade" mode="out-in">
+        <component :is="Component" :key="route.path" />
+      </Transition>
+    </router-view>
   </div>
 </template>
 
