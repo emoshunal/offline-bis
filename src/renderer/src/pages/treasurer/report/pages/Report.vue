@@ -2,7 +2,7 @@
   <div class="space-y-5 mt-4 overflow-y-auto max-h-[85vh] pr-1 print:max-h-none print:overflow-visible print:mt-0">
     <div class="print:hidden">
       <h1 class="text-2xl font-black">Generate Financial Report</h1>
-      <p class="text-sm text-base-content/60">Statement of receipts and disbursements for a month, quarter or year.</p>
+      <p class="text-sm text-muted-foreground">Statement of receipts and disbursements for a month, quarter or year.</p>
     </div>
 
     <form class="bg-base-100 border border-base-300 rounded-2xl p-5 grid grid-cols-2 md:grid-cols-6 gap-4 items-end print:hidden" @submit.prevent="generate">

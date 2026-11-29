@@ -2,10 +2,10 @@
   <dialog ref="dlg" class="modal">
     <div class="modal-box max-w-md">
       <h3 class="text-lg font-black text-error">Void receipt</h3>
-      <p v-if="row" class="text-sm text-base-content/70 mt-1">
+      <p v-if="row" class="text-sm text-muted-foreground mt-1">
         OR <span class="font-mono font-bold">{{ row.or_number }}</span> · {{ row.payer }} · {{ peso(row.amount) }}
       </p>
-      <p class="text-xs text-base-content/50 mt-2">
+      <p class="text-xs text-muted-foreground mt-2">
         The receipt stays on record but no longer counts toward collections. This cannot be undone.
       </p>
       <div v-if="error" role="alert" class="alert alert-error alert-soft text-sm mt-3">{{ error }}</div>

@@ -31,7 +31,7 @@
   <dialog ref="payDlg" class="modal">
     <div class="modal-box max-w-md">
       <h3 class="text-lg font-black">Record payment</h3>
-      <p v-if="payRow" class="text-sm text-base-content/70">{{ payRow.business_name }} · {{ peso(payRow.amount) }}</p>
+      <p v-if="payRow" class="text-sm text-muted-foreground">{{ payRow.business_name }} · {{ peso(payRow.amount) }}</p>
       <div v-if="payError" role="alert" class="alert alert-error alert-soft text-sm mt-3">{{ payError }}</div>
       <div class="grid grid-cols-2 gap-3 mt-4">
         <label class="flex flex-col gap-1">

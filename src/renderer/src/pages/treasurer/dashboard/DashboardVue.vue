@@ -3,7 +3,7 @@
     <div class="flex flex-wrap justify-between items-end gap-3">
       <div>
         <h1 class="text-3xl font-black">Treasurer Dashboard</h1>
-        <p class="text-sm text-base-content/60">Year {{ year }} to date · updated {{ updated || '…' }}</p>
+        <p class="text-sm text-muted-foreground">Year {{ year }} to date · updated {{ updated || '…' }}</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <RouterLink to="/treasurer/collections" class="btn btn-primary btn-sm">+ Record Collection</RouterLink>
@@ -24,17 +24,17 @@
       <RouterLink v-for="c in cards" :key="c.label" :to="c.to"
         class="relative overflow-hidden bg-base-100 border border-base-300 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all">
         <div class="absolute inset-x-0 top-0 h-1" :class="c.bar"></div>
-        <p class="text-[10px] font-black uppercase tracking-widest text-base-content/50">{{ c.label }}</p>
+        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{{ c.label }}</p>
         <p class="text-2xl font-black mt-1" :class="c.tone">{{ c.value }}</p>
-        <p class="text-xs text-base-content/50 mt-1">{{ c.note }}</p>
+        <p class="text-xs text-muted-foreground mt-1">{{ c.note }}</p>
       </RouterLink>
     </div>
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <RouterLink v-for="a in alerts" :key="a.label" :to="a.to"
         class="flex items-center justify-between bg-base-100 border border-base-300 rounded-xl px-4 py-3 hover:border-primary/40">
-        <span class="text-[10px] font-black uppercase tracking-widest text-base-content/60">{{ a.label }}</span>
-        <span class="text-sm font-black" :class="a.count ? a.tone : 'text-base-content/40'">{{ a.value }}</span>
+        <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{{ a.label }}</span>
+        <span class="text-sm font-black" :class="a.count ? a.tone : 'text-muted-foreground/70'">{{ a.value }}</span>
       </RouterLink>
     </div>
 
