@@ -1,13 +1,13 @@
 <template>
   <dialog ref="arbitrationRef" class="modal">
     <div class="modal-box max-w-md">
-      <h3 class="text-xl font-semibold text-gray-800">Arbitration Details</h3>
+      <h3 class="text-xl font-semibold text-foreground">Arbitration Details</h3>
 
-      <p class="text-sm text-gray-600 mt-1">
+      <p class="text-sm text-muted-foreground mt-1">
         Please fillout the field of the arbitration award below.
       </p>
  
-      <hr class="border-gray-200 my-4" />
+      <hr class="border-hair my-4" />
 
       <form method="dialog" @submit.prevent>
         <fieldset class="fieldset">

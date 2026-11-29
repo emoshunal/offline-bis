@@ -2,9 +2,9 @@
   <div
     class="flex flex-col lg:flex-row justify-between items-center p-6 gap-4 border-b border-gray-50 bg-white"
   >
-    <div class="flex items-center gap-2 bg-gray-50 p-1.5 border border-gray-100">
+    <div class="flex items-center gap-2 bg-muted p-1.5 border border-hair">
       <div class="flex items-center px-3 gap-2">
-        <span class="text-[10px] font-black uppercase text-gray-400">From</span>
+        <span class="text-[10px] font-black uppercase text-muted-foreground">From</span>
         <input
           type="date"
           v-model="startDate"
@@ -13,7 +13,7 @@
       </div>
       <div class="h-4 w-[1px] bg-gray-200"></div>
       <div class="flex items-center px-3 gap-2">
-        <span class="text-[10px] font-black uppercase text-gray-400">To</span>
+        <span class="text-[10px] font-black uppercase text-muted-foreground">To</span>
         <input
           type="date"
           v-model="endDate"
@@ -30,7 +30,7 @@
     </div>
 
     <div class="relative w-full lg:w-72">
-      <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+      <div class="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="16"
@@ -48,7 +48,7 @@
         type="search"
         v-model="searchQuery"
         placeholder="Search blotter records..."
-        class="input input-bordered w-full pl-12 rounded-2xl bg-gray-50 border-gray-100 focus:ring-1 focus:ring-gray-600/20 text-sm font-medium"
+        class="input input-bordered w-full pl-12 rounded-2xl bg-muted border-hair focus:ring-1 focus:ring-gray-600/20 text-sm font-medium"
       />
     </div>
   </div>
@@ -85,7 +85,7 @@
           </div>
           <ul
             tabindex="0"
-            class="dropdown-content menu bg-base-100 rounded-box z-[50] w-40 p-2 shadow-2xl border border-gray-100"
+            class="dropdown-content menu bg-base-100 rounded-box z-[50] w-40 p-2 shadow-2xl border border-hair"
           >
             <li><a @click="openModal(props.row)" class="font-bold">View Record</a></li>
             <li><a @click="editBlotter(props.row)" class="font-bold">Edit Record</a></li>
@@ -106,26 +106,26 @@
 
         <span
           v-else-if="props.column.field === 'complainants' || props.column.field === 'respondents'"
-          class="capitalize font-black text-gray-900 text-xs"
+          class="capitalize font-black text-foreground text-xs"
         >
           {{ formatPeople(props.row[props.column.field]) }}
         </span>
 
         <span
           v-else-if="props.column.field === 'location'"
-          class="text-xs font-bold text-gray-700 capitalize"
+          class="text-xs font-bold text-foreground capitalize"
         >
           {{ props.row.location }}
         </span>
 
         <span
           v-else-if="['incident_datetime', 'hearing_datetime'].includes(props.column.field)"
-          class="text-[11px] font-mono font-bold text-gray-600"
+          class="text-[11px] font-mono font-bold text-muted-foreground"
         >
           <span class="block">{{
             formatDateTime(props.row[props.column.field]).split('\n')[0]
           }}</span>
-          <span class="text-gray-400 font-medium">{{
+          <span class="text-muted-foreground font-medium">{{
             formatDateTime(props.row[props.column.field]).split('\n')[1]
           }}</span>
         </span>
@@ -137,16 +137,16 @@
     </vue-good-table>
   </div>
 <dialog ref="modal" class="modal">
-    <div class="modal-box max-w-5xl p-0 overflow-hidden bg-white border border-gray-100 rounded-2xl shadow-2xl flex flex-col max-h-[95vh]">
+    <div class="modal-box max-w-5xl p-0 overflow-hidden bg-white border border-hair rounded-2xl shadow-2xl flex flex-col max-h-[95vh]">
       
       <div class="sticky top-0 z-20 flex flex-col md:flex-row justify-between items-start md:items-center p-6 bg-white border-b border-gray-50">
         <div class="flex flex-col gap-0.5">
-          <h3 class="text-xl font-black tracking-tight text-gray-900 uppercase">Blotter Record Details</h3>
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Case Management System</p>
+          <h3 class="text-xl font-black tracking-tight text-foreground uppercase">Blotter Record Details</h3>
+          <p class="text-xs font-bold text-muted-foreground uppercase tracking-widest">Case Management System</p>
         </div>
         
         <div class="flex items-center gap-2 mt-4 md:mt-0">
-          <div class="join bg-gray-50 border border-gray-100 p-1 rounded-xl">
+          <div class="join bg-muted border border-hair p-1 rounded-xl">
             <button @click="statusModal(selectedBlotter.blotter_id, 'regular blotter')" 
                     class="join-item btn btn-ghost btn-xs font-black text-[10px] uppercase hover:bg-white">
               Status
@@ -176,17 +176,17 @@
 
       <div v-if="selectedBlotter" class="p-8 overflow-y-auto custom-scrollbar space-y-8">
         
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-gray-50 rounded-2xl border border-gray-100">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-muted rounded-2xl border border-hair">
           <div class="space-y-1">
-            <p class="text-[10px] font-black uppercase text-gray-400 tracking-widest">Case Number</p>
+            <p class="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Case Number</p>
             <p class="text-lg font-black text-primary">{{ selectedBlotter.blotter_case_no }}</p>
           </div>
           <div class="space-y-1">
-            <p class="text-[10px] font-black uppercase text-gray-400 tracking-widest">Nature of Case</p>
-            <p class="text-sm font-bold text-gray-800 capitalize">{{ selectedBlotter.nature_of_complaint }}</p>
+            <p class="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Nature of Case</p>
+            <p class="text-sm font-bold text-foreground capitalize">{{ selectedBlotter.nature_of_complaint }}</p>
           </div>
           <div class="space-y-1">
-            <p class="text-[10px] font-black uppercase text-gray-400 tracking-widest">Current Status</p>
+            <p class="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Current Status</p>
             <div :class="getStatusClass(selectedBlotter.case_status)">
               {{ selectedBlotter.case_status }}
             </div>
@@ -200,9 +200,9 @@
             </h4>
             <div v-if="Array.isArray(selectedBlotter.complainants)" class="space-y-3">
               <div v-for="(comp, i) in selectedBlotter.complainants" :key="i"
-                   class="p-4 rounded-xl border border-gray-100 bg-white hover:border-blue-200 transition-all shadow-sm">
-                <p class="text-sm font-black text-gray-900 capitalize">{{ comp.name }}</p>
-                <div class="mt-2 grid grid-cols-2 gap-2 text-[11px] font-bold text-gray-500 uppercase tracking-tighter">
+                   class="p-4 rounded-xl border border-hair bg-white hover:border-blue-200 transition-all shadow-sm">
+                <p class="text-sm font-black text-foreground capitalize">{{ comp.name }}</p>
+                <div class="mt-2 grid grid-cols-2 gap-2 text-[11px] font-bold text-muted-foreground uppercase tracking-tighter">
                   <span class="flex items-center gap-1"><i class="ph ph-phone"></i> {{ comp.contact || 'No Contact' }}</span>
                   <span class="flex items-center gap-1 truncate"><i class="ph ph-map-pin"></i> {{ comp.address || 'No Address' }}</span>
                 </div>
@@ -216,9 +216,9 @@
             </h4>
             <div v-if="Array.isArray(selectedBlotter.respondents)" class="space-y-3">
               <div v-for="(resp, i) in selectedBlotter.respondents" :key="i"
-                   class="p-4 rounded-xl border border-gray-100 bg-white hover:border-red-200 transition-all shadow-sm">
-                <p class="text-sm font-black text-gray-900 capitalize">{{ resp.name }}</p>
-                <div class="mt-2 grid grid-cols-2 gap-2 text-[11px] font-bold text-gray-500 uppercase tracking-tighter">
+                   class="p-4 rounded-xl border border-hair bg-white hover:border-red-200 transition-all shadow-sm">
+                <p class="text-sm font-black text-foreground capitalize">{{ resp.name }}</p>
+                <div class="mt-2 grid grid-cols-2 gap-2 text-[11px] font-bold text-muted-foreground uppercase tracking-tighter">
                   <span class="flex items-center gap-1"> {{ resp.contact || 'No Contact' }}</span>
                   <span class="flex items-center gap-1 truncate"> {{ resp.address || 'No Address' }}</span>
                 </div>
@@ -228,8 +228,8 @@
         </div>
 
         <div class="space-y-3">
-          <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Statement of Complaint</h4>
-          <div class="p-6 bg-gray-50/50 rounded-2xl border border-gray-100 text-sm leading-relaxed text-gray-700 font-medium whitespace-pre-wrap">
+          <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Statement of Complaint</h4>
+          <div class="p-6 bg-muted/50 rounded-2xl border border-hair text-sm leading-relaxed text-foreground font-medium whitespace-pre-wrap">
             {{ selectedBlotter.description || 'No detailed description available for this record.' }}
           </div>
         </div>
@@ -237,29 +237,29 @@
         <div class="pt-4 border-t border-gray-50">
            <div class="flex gap-12 mb-8">
               <div class="space-y-1">
-                <p class="text-[10px] font-black uppercase text-gray-400 tracking-widest">Incident Schedule</p>
+                <p class="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Incident Schedule</p>
                 <p class="text-xs font-mono font-bold">{{ formatDateTime(selectedBlotter.incident_datetime) }}</p>
               </div>
               <div class="space-y-1">
-                <p class="text-[10px] font-black uppercase text-gray-400 tracking-widest">Hearing Schedule</p>
+                <p class="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Hearing Schedule</p>
                 <p class="text-xs font-mono font-bold text-blue-600">{{ formatDateTime(selectedBlotter.hearing_datetime) }}</p>
               </div>
            </div>
 
            <div v-if="actionRec.length > 0" class="space-y-4">
-             <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Chronological Action Logs</h4>
-             <div class="overflow-hidden border border-gray-100 rounded-xl">
+             <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Chronological Action Logs</h4>
+             <div class="overflow-hidden border border-hair rounded-xl">
                <table class="table w-full">
-                 <thead class="bg-gray-50">
-                   <tr class="text-[10px] font-black uppercase tracking-widest text-gray-400 border-none">
+                 <thead class="bg-muted">
+                   <tr class="text-[10px] font-black uppercase tracking-widest text-muted-foreground border-none">
                      <th class="py-4">No.</th>
                      <th>Action Description</th>
                      <th>Execution Date</th>
                      <th class="text-right">Manage</th>
                    </tr>
                  </thead>
-                 <tbody class="text-xs font-bold text-gray-700">
-                   <tr v-for="(action, index) in actionRec" :key="index" class="hover:bg-blue-50/30 transition-colors">
+                 <tbody class="text-xs font-bold text-foreground">
+                   <tr v-for="(action, index) in actionRec" :key="index" class="hover:bg-subtle transition-colors">
                      <td>{{ index + 1 }}</td>
                      <td class="max-w-md truncate">{{ action.description }}</td>
                      <td class="font-mono text-[10px]">{{ formatDateTime(action.date_taken) }}</td>
@@ -278,7 +278,7 @@
         </div>
       </div>
 
-      <div class="sticky bottom-0 z-20 p-4 bg-gray-50/80 backdrop-blur-md border-t border-gray-100 flex justify-end">
+      <div class="sticky bottom-0 z-20 p-4 bg-muted/80 backdrop-blur-md border-t border-hair flex justify-end">
         <button class="btn btn-ghost btn-sm font-black text-[10px] uppercase tracking-widest text-red-500 hover:bg-red-50" @click="closeModal">
           Close Record
         </button>
@@ -328,9 +328,9 @@ const getStatusClass = (status) => {
     'Reported/ New': 'bg-blue-50 text-blue-600 border border-blue-100',
     'Mediation Scheduled': 'bg-purple-50 text-purple-600 border border-purple-100',
     'Referred/ Escalated': 'bg-red-50 text-red-600 border border-red-100',
-    'Dismissed/ Withdrawn': 'bg-gray-100 text-gray-600 border border-gray-200'
+    'Dismissed/ Withdrawn': 'bg-muted text-muted-foreground border border-hair'
   }
-  return base + (styles[status] || 'bg-gray-50 text-gray-400')
+  return base + (styles[status] || 'bg-muted text-muted-foreground')
 }
 
 const addWitnessRef = ref(null)

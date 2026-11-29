@@ -37,7 +37,7 @@
         </div>
         <div class="my-2 flex justify-between items-center">
             <button class="btn btn-accent btn-circle" @click="openBlotterModal"><svg
-                    class="w-4 h-4 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                    class="w-4 h-4 text-foreground dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                     width="24" height="24" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M5 12h14m-7 7V5" />
@@ -58,7 +58,7 @@
                     <kbd class="kbd kbd-sm">K</kbd>
                 </label>
                 <button class="btn btn-circle">
-                    <svg class="w-4 h-4 text-gray-800 dark:text-white" aria-hidden="true"
+                    <svg class="w-4 h-4 text-foreground dark:text-white" aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
                             d="M18.796 4H5.204a1 1 0 0 0-.753 1.659l5.302 6.058a1 1 0 0 1 .247.659v4.874a.5.5 0 0 0 .2.4l3 2.25a.5.5 0 0 0 .8-.4v-7.124a1 1 0 0 1 .247-.659l5.302-6.059c.566-.646.106-1.658-.753-1.658Z" />
@@ -70,16 +70,16 @@
 
         </div>
         <div class="overflow-y-auto max-h-[65vh] rounded-box border border-base-content/5 bg-base-100">
-            <!-- <table class="min-w-full table table-auto border-collapse border border-gray-300">
+            <!-- <table class="min-w-full table table-auto border-collapse border border-input">
                 <thead class="bg-gray-200">
                     <tr>
-                        <th class="border border-gray-300 px-4 py-2 text-left">#</th>
-                        <th class="border border-gray-300 px-4 py-2 text-left">Complainant</th>
-                        <th class="border border-gray-300 px-4 py-2 text-left">Respondent</th>
-                        <th class="border border-gray-300 px-4 py-2 text-left">Date</th>
-                        <th class="border border-gray-300 px-4 py-2 text-left">Location</th>
-                        <th class="border border-gray-300 px-4 py-2 text-left">Status</th>
-                        <th class="border border-gray-300 px-4 py-2 text-left"></th>
+                        <th class="border border-input px-4 py-2 text-left">#</th>
+                        <th class="border border-input px-4 py-2 text-left">Complainant</th>
+                        <th class="border border-input px-4 py-2 text-left">Respondent</th>
+                        <th class="border border-input px-4 py-2 text-left">Date</th>
+                        <th class="border border-input px-4 py-2 text-left">Location</th>
+                        <th class="border border-input px-4 py-2 text-left">Status</th>
+                        <th class="border border-input px-4 py-2 text-left"></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -100,7 +100,7 @@
                         </td>
                         <td>
                             <div class="dropdown dropdown-hover">
-                                <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true"
+                                <svg class="w-6 h-6 text-foreground dark:text-white" aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
                                     viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-width="2"

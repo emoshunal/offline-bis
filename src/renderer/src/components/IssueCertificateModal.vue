@@ -1,11 +1,11 @@
 <template>
   <dialog v-if="visible" open class="modal">
     <div class="modal-box max-w-md">
-      <h3 class="text-xl font-semibold text-gray-800 mb-2">Issue {{ certType }}</h3>
-      <p class="text-sm text-gray-500 mb-4">
+      <h3 class="text-xl font-semibold text-foreground mb-2">Issue {{ certType }}</h3>
+      <p class="text-sm text-muted-foreground mb-4">
         For <strong>{{ selectedResident?.resident_name }}</strong>
       </p>
-      <hr class="border-gray-200 my-4" />
+      <hr class="border-hair my-4" />
 
       <div v-if="selectedResident?.tags" class="alert alert-warning mb-4">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
@@ -23,7 +23,7 @@
             placeholder="Purpose of Request"
             required
           ></textarea>
-          <label class="label text-xs text-gray-400">Do not leave blank</label>
+          <label class="label text-xs text-muted-foreground">Do not leave blank</label>
         </fieldset>
 
         <div class="modal-action">
@@ -39,8 +39,8 @@
 
 <script setup>
 import { ref } from "vue";
-import { useUsers } from "@/composables/useUsers";
-import { useCertifications } from "@/composables/useCertifications";
+import { useUsers } from "../composables/useUsers";
+import { useCertifications } from "../composables/useCertifications";
 
 const props = defineProps({
   visible: Boolean,

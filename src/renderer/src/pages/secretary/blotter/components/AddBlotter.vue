@@ -1,6 +1,6 @@
 <template>
   <dialog id="blotterModal" ref="blotterModalRef" class="modal backdrop-blur-md ">
-    <!-- <div class="modal-box max-w-4xl p-0 overflow-hidden rounded-2xl border border-white/20 shadow-2xl bg-gray-50 dark:bg-gray-950"> -->
+    <!-- <div class="modal-box max-w-4xl p-0 overflow-hidden rounded-2xl border border-white/20 shadow-2xl bg-muted dark:bg-gray-950"> -->
 
     <form
       method="dialog"
@@ -8,13 +8,13 @@
       class="modal-box max-w-4xl max-h-[80vh] overflow-y-auto space-y-8 custom-scrollbar"
     >
       <div
-        class="bg-white dark:bg-gray-900 p-2 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center"
+        class="bg-white dark:bg-gray-900 p-2 border-b border-hair dark:border-gray-800 flex justify-between items-center"
       >
         <div>
           <nav class="text-[10px] font-black uppercase tracking-[0.2em] text-blue-600 mb-1">
             Public Safety Registry
           </nav>
-          <h3 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight uppercase">
+          <h3 class="text-2xl font-black text-foreground dark:text-white tracking-tight uppercase">
             {{ isEditing ? 'Modify' : 'New' }} Blotter <span class="text-blue-600">Entry</span>
           </h3>
         </div>
@@ -34,7 +34,7 @@
         </button>
       </div>
       <!-- <h3 class="font-bold text-lg mb-4">Blotter Report Form</h3>
-      <p class="text-sm text-gray-500">
+      <p class="text-sm text-muted-foreground">
         Please fill out the form below to create a new blotter record. Provide complete and accurate
         information for proper documentation.
       </p> -->
@@ -57,7 +57,7 @@
             </select>
           </div>
           <div
-            class="flex items-center gap-4 bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-100"
+            class="flex items-center gap-4 bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-hair"
           >
             <input
               v-model="isResident"
@@ -66,14 +66,14 @@
               id="isResident"
               @change="handleCheckBoxChange"
             />
-            <label for="isResident" class="text-xs font-bold text-gray-500 uppercase leading-tight">
+            <label for="isResident" class="text-xs font-bold text-muted-foreground uppercase leading-tight">
               Complainant is a <span class="text-blue-600">Local Resident</span>
             </label>
           </div>
         </section>
         <!-- Blotter Type -->
         <!-- <div>
-          <p class="font-semibold text-sm text-gray-700 mb-2">Blotter Type</p>
+          <p class="font-semibold text-sm text-foreground mb-2">Blotter Type</p>
           <select class="select" v-model="blotter.blotterType">
             <option value="" disabled selected>Select Blotter Type</option>
             <option value="Regular Blotter">Regular Blotter</option>
@@ -98,7 +98,7 @@
                 ? blotter.complainants_resident
                 : blotter.complainants"
               :key="index"
-              class="relative p-6 bg-white dark:bg-gray-900 rounded-[2rem] border border-gray-100 dark:border-gray-800 shadow-sm transition-all hover:shadow-md"
+              class="relative p-6 bg-white dark:bg-gray-900 rounded-[2rem] border border-hair dark:border-gray-800 shadow-sm transition-all hover:shadow-md"
             >
               <div class="flex justify-between items-center mb-4">
                 <span class="badge badge-neutral text-[9px] font-black uppercase tracking-widest"
@@ -134,13 +134,13 @@
                   />
                   <ul
                     v-if="complainant.showResults && complainant.searchResults.length"
-                    class="absolute z-[100] w-full mt-2 bg-white shadow-2xl rounded-2xl border border-gray-100 overflow-hidden"
+                    class="absolute z-[100] w-full mt-2 bg-white shadow-2xl rounded-2xl border border-hair overflow-hidden"
                   >
                     <li
                       v-for="resident in complainant.searchResults"
                       :key="resident.resident_id"
                       @click="selectResident(resident, index)"
-                      class="px-4 py-3 hover:bg-blue-50 cursor-pointer text-[10px] font-black uppercase border-b border-gray-50 last:border-none"
+                      class="px-4 py-3 hover:bg-subtle cursor-pointer text-[10px] font-black uppercase border-b border-gray-50 last:border-none"
                     >
                       {{ resident.resident_name }}
                     </li>
@@ -172,10 +172,10 @@
             <button
               type="button"
               @click="isResident ? addComplainantResident() : addComplainant()"
-              class="group flex flex-col items-center justify-center p-6 border-2 border-dashed border-gray-200 dark:border-gray-800 rounded-[2rem] hover:border-blue-400 hover:bg-blue-50/50 transition-all"
+              class="group flex flex-col items-center justify-center p-6 border-2 border-dashed border-hair dark:border-gray-800 rounded-[2rem] hover:border-blue-400 hover:bg-subtle/50 transition-all"
             >
               <div
-                class="h-10 w-10 rounded-full bg-gray-100 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center transition-all mb-2"
+                class="h-10 w-10 rounded-full bg-muted group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center transition-all mb-2"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -191,7 +191,7 @@
                 </svg>
               </div>
               <span
-                class="text-[10px] font-black uppercase tracking-widest text-gray-400 group-hover:text-blue-600"
+                class="text-[10px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-blue-600"
                 >Add Complainant</span
               >
             </button>
@@ -211,7 +211,7 @@
             <div
               v-for="(respondent, index) in blotter.respondents"
               :key="index"
-              class="relative p-6 bg-white dark:bg-gray-900 rounded-[2rem] border border-gray-100 dark:border-gray-800 shadow-sm transition-all hover:shadow-md"
+              class="relative p-6 bg-white dark:bg-gray-900 rounded-[2rem] border border-hair dark:border-gray-800 shadow-sm transition-all hover:shadow-md"
             >
               <div class="flex justify-between items-center mb-4">
                 <span class="badge badge-accent text-[9px] font-black uppercase tracking-widest"
@@ -245,12 +245,12 @@
                 />
                 <ul
                   v-if="respondent.showResults && respondent.searchResults.length"
-                  class="absolute z-[100] w-full bg-white shadow-2xl rounded-2xl border border-gray-100 overflow-hidden"
+                  class="absolute z-[100] w-full bg-white shadow-2xl rounded-2xl border border-hair overflow-hidden"
                 >
                   <li
                     v-for="resident in respondent.searchResults"
                     :key="resident.resident_id"
-                    class="px-4 py-3 hover:bg-blue-50 cursor-pointer text-[10px] font-black uppercase border-b border-gray-50 last:border-none"
+                    class="px-4 py-3 hover:bg-subtle cursor-pointer text-[10px] font-black uppercase border-b border-gray-50 last:border-none"
                     @click="selectResident_r(resident, index)"
                   >
                     <span
@@ -275,10 +275,10 @@
             <button
               type="button"
               @click="addRespondentResident"
-              class="group flex flex-col items-center justify-center p-6 border-2 border-dashed border-gray-200 rounded-[2rem] hover:border-blue-400 transition-all"
+              class="group flex flex-col items-center justify-center p-6 border-2 border-dashed border-hair rounded-[2rem] hover:border-blue-400 transition-all"
             >
               <div
-                class="h-10 w-10 rounded-full bg-gray-100 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center transition-all mb-2"
+                class="h-10 w-10 rounded-full bg-muted group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center transition-all mb-2"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -294,7 +294,7 @@
                 </svg>
               </div>
               <span
-                class="text-[10px] font-black uppercase tracking-widest text-gray-400 group-hover:text-blue-600"
+                class="text-[10px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-blue-600"
                 >Add Respondent</span
               >
             </button>
@@ -312,11 +312,11 @@
             <h4 class="text-sm font-black uppercase tracking-tight">Incident Narrative</h4>
           </div>
           <div
-            class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm space-y-6"
+            class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-hair dark:border-gray-800 shadow-sm space-y-6"
           >
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div class="form-control">
-                <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2"
+                <label class="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2"
                   >Nature of Incident</label
                 >
                 <input
@@ -327,7 +327,7 @@
                 />
               </div>
               <div class="form-control">
-                <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2"
+                <label class="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2"
                   >Specific Location</label
                 >
                 <input
@@ -338,7 +338,7 @@
                 />
               </div>
               <div class="form-control">
-                <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2"
+                <label class="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2"
                   >Date Occurred</label
                 >
                 <input
@@ -348,7 +348,7 @@
                 />
               </div>
               <div class="form-control">
-                <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2"
+                <label class="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2"
                   >Time Occurred</label
                 >
                 <input
@@ -359,7 +359,7 @@
               </div>
             </div>
             <div class="form-control">
-              <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2"
+              <label class="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2"
                 >Narrative of Incident</label
               >
               <textarea
@@ -372,7 +372,7 @@
           </div>
         </div>
         <div
-          class="bg-white dark:bg-gray-900 p-8 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-4"
+          class="bg-white dark:bg-gray-900 p-8 border-t border-hair dark:border-gray-800 flex justify-end gap-4"
         >
           <button
             type="button"

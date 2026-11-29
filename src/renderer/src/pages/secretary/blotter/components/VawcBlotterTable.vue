@@ -5,24 +5,24 @@
       <!-- Date Range -->
       <div class="flex items-end gap-3">
         <div class="flex flex-col">
-          <label class="text-xs text-gray-600 mb-1">From</label>
+          <label class="text-xs text-muted-foreground mb-1">From</label>
           <input
             type="date"
             v-model="startDate"
-            class="border border-gray-300 rounded-md px-2 py-1 text-sm focus:ring focus:ring-blue-300"
+            class="border border-input rounded-md px-2 py-1 text-sm focus:ring focus:ring-blue-300"
           />
         </div>
         <div class="flex flex-col">
-          <label class="text-xs text-gray-600 mb-1">To</label>
+          <label class="text-xs text-muted-foreground mb-1">To</label>
           <input
             type="date"
             v-model="endDate"
-            class="border border-gray-300 rounded-md px-2 py-1 text-sm focus:ring focus:ring-blue-300"
+            class="border border-input rounded-md px-2 py-1 text-sm focus:ring focus:ring-blue-300"
           />
         </div>
         <button
           @click="clearDateRange"
-          class="h-[32px] px-3 text-sm bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-md transition-all"
+          class="h-[32px] px-3 text-sm bg-muted hover:bg-gray-200 border border-input rounded-md transition-all"
         >
           Clear
         </button>
@@ -31,7 +31,7 @@
       <!-- Custom Search -->
       <div class="flex items-end">
         <label
-          class="input flex items-center gap-2 border border-gray-300 rounded-md px-2 py-1 text-sm focus-within:ring focus-within:ring-blue-300"
+          class="input flex items-center gap-2 border border-input rounded-md px-2 py-1 text-sm focus-within:ring focus-within:ring-blue-300"
         >
           <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <g
@@ -220,12 +220,12 @@
         <div class="flex justify-between">
           <div class="flex flex-col items-start gap-1 pb-4">
             <h3 class="text-lg font-bold">View Blotter Record</h3>
-            <p class="text-sm text-gray-500">
+            <p class="text-sm text-muted-foreground">
               Everything you need to know about this blotter record
             </p>
           </div>
           <div>
-            <div class="flex justify-end items-center bg-gray-100 h-12 rounded-xl mr-8 px-2">
+            <div class="flex justify-end items-center bg-muted h-12 rounded-xl mr-8 px-2">
               <div class="flex gap-2">
                 <button
                   type="button"
@@ -266,25 +266,25 @@
           </div>
         </div>
 
-        <hr class="py-4 border-gray-200" />
+        <hr class="py-4 border-hair" />
         <!-- Content -->
-        <div v-if="selectedBlotter" class="space-y-6 text-[15px] text-gray-800 dark:text-gray-200">
+        <div v-if="selectedBlotter" class="space-y-6 text-[15px] text-foreground dark:text-gray-200">
           <!-- Case Info Section -->
           <div
             class="flex flex-row justify-between items-center gap-6 bg-base-200/50 p-4 rounded-xl border border-base-300"
           >
             <div>
-              <p class="font-semibold text-gray-500">Case No.</p>
+              <p class="font-semibold text-muted-foreground">Case No.</p>
               <p class="text-lg font-semibold text-blue-800 dark:text-blue-300">
                 {{ selectedBlotter.blotter_case_no }}
               </p>
             </div>
             <div>
-              <p class="font-semibold text-gray-500">Nature of Case</p>
+              <p class="font-semibold text-muted-foreground">Nature of Case</p>
               <p class="capitalize">{{ selectedBlotter.nature_of_complaint }}</p>
             </div>
             <div>
-              <p class="font-semibold text-gray-500">Case Status</p>
+              <p class="font-semibold text-muted-foreground">Case Status</p>
               <span v-if="props.column.field === 'case_status'">
                 <div
                   :class="[
@@ -316,7 +316,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Complainants -->
             <div>
-              <p class="font-semibold text-gray-500 mb-2">👤 Complainant(s)</p>
+              <p class="font-semibold text-muted-foreground mb-2">👤 Complainant(s)</p>
               <div v-if="Array.isArray(selectedBlotter.complainants)" class="space-y-3">
                 <div
                   v-for="(comp, i) in selectedBlotter.complainants"
@@ -324,7 +324,7 @@
                   class="p-4 rounded-xl bg-gradient-to-r from-blue-50 via-white to-blue-50 border border-blue-100 hover:shadow-md transition-all duration-200"
                 >
                   <p
-                    class="font-semibold text-gray-900 capitalize flex items-center gap-2 text-base"
+                    class="font-semibold text-foreground capitalize flex items-center gap-2 text-base"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -343,7 +343,7 @@
                     {{ comp.name || 'N/A' }}
                   </p>
                   <div class="mt-2 space-y-1 text-sm">
-                    <p class="flex items-center gap-2 text-gray-600">
+                    <p class="flex items-center gap-2 text-muted-foreground">
                       <svg
                         class="w-4 h-4 text-accent"
                         viewBox="0 0 24 24"
@@ -359,7 +359,7 @@
                       </svg>
                       {{ comp.contact || 'No contact' }}
                     </p>
-                    <p class="flex items-start gap-2 text-gray-600">
+                    <p class="flex items-start gap-2 text-muted-foreground">
                       <svg
                         class="w-4 h-4 text-info"
                         viewBox="0 0 24 24"
@@ -378,12 +378,12 @@
                   </div>
                 </div>
               </div>
-              <p v-else class="italic text-gray-400">No complainant data.</p>
+              <p v-else class="italic text-muted-foreground">No complainant data.</p>
             </div>
 
             <!-- Respondents -->
             <div>
-              <p class="font-semibold text-gray-500 mb-2">⚖️ Respondent(s)</p>
+              <p class="font-semibold text-muted-foreground mb-2">⚖️ Respondent(s)</p>
               <div v-if="Array.isArray(selectedBlotter.respondents)" class="space-y-3">
                 <div
                   v-for="(resp, i) in selectedBlotter.respondents"
@@ -391,7 +391,7 @@
                   class="p-4 rounded-xl bg-gradient-to-r from-blue-50 via-white to-blue-50 border border-blue-100 hover:shadow-md transition-all duration-200"
                 >
                   <p
-                    class="font-semibold text-gray-900 capitalize flex items-center gap-2 text-base"
+                    class="font-semibold text-foreground capitalize flex items-center gap-2 text-base"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -410,7 +410,7 @@
                     {{ resp.name || 'N/A' }}
                   </p>
                   <div class="mt-2 space-y-1 text-sm">
-                    <p class="flex items-center gap-2 text-gray-600">
+                    <p class="flex items-center gap-2 text-muted-foreground">
                       <svg
                         class="w-4 h-4 text-accent"
                         viewBox="0 0 24 24"
@@ -426,7 +426,7 @@
                       </svg>
                       {{ resp.contact || 'No contact' }}
                     </p>
-                    <p class="flex items-start gap-2 text-gray-600">
+                    <p class="flex items-start gap-2 text-muted-foreground">
                       <svg
                         class="w-4 h-4 text-info"
                         viewBox="0 0 24 24"
@@ -445,15 +445,15 @@
                   </div>
                 </div>
               </div>
-              <p v-else class="italic text-gray-400">No respondents data.</p>
+              <p v-else class="italic text-muted-foreground">No respondents data.</p>
             </div>
           </div>
 
           <!-- Description -->
           <div>
-            <p class="font-semibold text-gray-500 mb-1">Description</p>
+            <p class="font-semibold text-muted-foreground mb-1">Description</p>
             <div
-              class="bg-base-200 text-gray-800 p-4 rounded-xl border border-base-300 whitespace-pre-wrap"
+              class="bg-base-200 text-foreground p-4 rounded-xl border border-base-300 whitespace-pre-wrap"
             >
               {{ selectedBlotter.description || 'No description provided.' }}
             </div>
@@ -462,14 +462,14 @@
           <!-- Dates -->
           <div class="flex flex-row items-center gap-8">
             <div>
-              <p class="font-semibold text-gray-500">Incident Date</p>
-              <p class="text-sm text-gray-800 whitespace-nowrap">
+              <p class="font-semibold text-muted-foreground">Incident Date</p>
+              <p class="text-sm text-foreground whitespace-nowrap">
                 {{ formatDateTime(selectedBlotter.incident_datetime) }}
               </p>
             </div>
             <div>
-              <p class="font-semibold text-gray-500">Hearing Date</p>
-              <p class="text-sm text-gray-800 whitespace-nowrap">
+              <p class="font-semibold text-muted-foreground">Hearing Date</p>
+              <p class="text-sm text-foreground whitespace-nowrap">
                 {{ formatDateTime(selectedBlotter.hearing_datetime) }}
               </p>
             </div>
@@ -493,7 +493,7 @@
                 <td>{{ formatDateTime(action.date_taken) }}</td>
                 <td @click="openEdit(action)" class="cursor-pointer">
                   <svg
-                    class="w-5 h-5 text-gray-600 dark:text-white"
+                    class="w-5 h-5 text-muted-foreground dark:text-white"
                     aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"

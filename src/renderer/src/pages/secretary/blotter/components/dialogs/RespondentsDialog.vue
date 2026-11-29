@@ -1,9 +1,9 @@
 <template>
   <dialog ref="respondentsRef" class="modal">
     <div class="modal-box max-w-md">
-      <h3 class="text-xl font-semibold text-gray-800">Respondents List</h3>
+      <h3 class="text-xl font-semibold text-foreground">Respondents List</h3>
 
-      <p class="text-sm text-gray-600 mt-1">
+      <p class="text-sm text-muted-foreground mt-1">
         Please select a respondent before issuing the Certificate of Appearance.
       </p>
       <select v-model="selectedRespondent" class="select select-neutral w-full mt-4 capitalize">
@@ -11,7 +11,7 @@
         <option v-for="(resp, index) in selectedRow?.respondents" :key="index" :value="resp.name">{{ resp.name }}
         </option>
       </select>
-      <hr class="border-gray-200 my-4" />
+      <hr class="border-hair my-4" />
       <div class="modal-action mt-6">
         <button class="btn btn-accent" :disabled="!selectedRespondent" @click="gotoCertificateOfAppearance">
           Issue Certificate of Appearance

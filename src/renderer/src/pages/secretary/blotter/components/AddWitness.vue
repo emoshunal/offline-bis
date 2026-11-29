@@ -1,12 +1,12 @@
 <template>
   <dialog ref="addWitnessRef" class="modal modal-bottom sm:modal-middle">
-    <div class="modal-box w-full max-w-xl p-0 overflow-hidden bg-white border border-gray-100 rounded-2xl shadow-2xl flex flex-col max-h-[90vh]">
+    <div class="modal-box w-full max-w-xl p-0 overflow-hidden bg-white border border-hair rounded-2xl shadow-2xl flex flex-col max-h-[90vh]">
       
       <div class="p-6 border-b border-gray-50 bg-white sticky top-0 z-10">
         <div class="flex justify-between items-center">
           <div>
-            <h3 class="text-lg font-black tracking-tight text-gray-900 uppercase">Witness Registry</h3>
-            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">
+            <h3 class="text-lg font-black tracking-tight text-foreground uppercase">Witness Registry</h3>
+            <p class="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-1">
               Case: <span class="text-primary">{{ selectedRow?.blotter_case_no || 'N/A' }}</span>
             </p>
           </div>
@@ -14,23 +14,23 @@
         </div>
       </div>
 
-      <div class="p-6 overflow-y-auto custom-scrollbar bg-gray-50/30 space-y-4">
-        <div v-if="witnesses.length === 0" class="py-12 text-center border-2 border-dashed border-gray-200 rounded-2xl">
-          <p class="text-xs font-black uppercase text-gray-400 tracking-widest">No witnesses listed yet</p>
+      <div class="p-6 overflow-y-auto custom-scrollbar bg-muted/30 space-y-4">
+        <div v-if="witnesses.length === 0" class="py-12 text-center border-2 border-dashed border-hair rounded-2xl">
+          <p class="text-xs font-black uppercase text-muted-foreground tracking-widest">No witnesses listed yet</p>
           <button @click="addWitness" class="btn btn-ghost btn-xs text-blue-600 mt-2 font-black">
             + Click to add
           </button>
         </div>
 
         <div v-for="(witness, index) in witnesses" :key="index"
-             class="group relative bg-white border border-gray-100 rounded-xl p-5 shadow-sm hover:border-blue-200 transition-all">
+             class="group relative bg-white border border-hair rounded-xl p-5 shadow-sm hover:border-blue-200 transition-all">
           
           <div class="flex justify-between items-center mb-4">
             <span class="flex items-center gap-2">
               <span class="w-6 h-6 flex items-center justify-center bg-gray-900 text-white text-[10px] font-black rounded-lg">
                 {{ index + 1 }}
               </span>
-              <span class="text-[10px] font-black uppercase text-gray-400 tracking-widest">Witness Personal Data</span>
+              <span class="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Witness Personal Data</span>
             </span>
             <button @click="removeWitness(index)" 
                     class="btn btn-ghost btn-xs text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg">
@@ -40,34 +40,34 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="md:col-span-2">
-              <label class="text-[10px] font-black uppercase text-gray-400 ml-1 mb-1 block">Full Legal Name</label>
+              <label class="text-[10px] font-black uppercase text-muted-foreground ml-1 mb-1 block">Full Legal Name</label>
               <input type="text" v-model="witness.name" placeholder="Juan Dela Cruz"
-                     class="input input-bordered w-full rounded-xl capitalize bg-gray-50/50 border-gray-200 text-sm font-bold focus:ring-1 focus:ring-blue-500" />
+                     class="input input-bordered w-full rounded-xl capitalize bg-muted/50 border-hair text-sm font-bold focus:ring-1 focus:ring-blue-500" />
             </div>
             
             <div>
-              <label class="text-[10px] font-black uppercase text-gray-400 ml-1 mb-1 block">Contact Number</label>
+              <label class="text-[10px] font-black uppercase text-muted-foreground ml-1 mb-1 block">Contact Number</label>
               <input type="text" v-model="witness.contact" placeholder="09XX XXX XXXX"
-                     class="input input-bordered w-full rounded-xl bg-gray-50/50 border-gray-200 text-sm font-bold focus:ring-1 focus:ring-blue-500" />
+                     class="input input-bordered w-full rounded-xl bg-muted/50 border-hair text-sm font-bold focus:ring-1 focus:ring-blue-500" />
             </div>
 
             <div class="md:col-span-2">
-              <label class="text-[10px] font-black uppercase text-gray-400 ml-1 mb-1 block">Permanent Address</label>
+              <label class="text-[10px] font-black uppercase text-muted-foreground ml-1 mb-1 block">Permanent Address</label>
               <textarea v-model="witness.address" rows="2" placeholder="House #, Street, Barangay"
-                        class="textarea textarea-bordered w-full rounded-xl capitalize bg-gray-50/50 border-gray-200 text-sm font-bold focus:ring-1 focus:ring-blue-500"></textarea>
+                        class="textarea textarea-bordered w-full rounded-xl capitalize bg-muted/50 border-hair text-sm font-bold focus:ring-1 focus:ring-blue-500"></textarea>
             </div>
           </div>
         </div>
       </div>
 
       <div class="p-6 border-t border-gray-50 bg-white flex justify-between items-center">
-        <button type="button" class="btn btn-ghost btn-sm font-black text-[10px] uppercase tracking-widest text-blue-600 hover:bg-blue-50" 
+        <button type="button" class="btn btn-ghost btn-sm font-black text-[10px] uppercase tracking-widest text-blue-600 hover:bg-subtle" 
                 @click="addWitness">
           + Add Another Witness
         </button>
 
         <div class="flex gap-2">
-          <button type="button" class="btn btn-ghost btn-sm font-black text-[10px] uppercase tracking-widest text-gray-400" @click="close">
+          <button type="button" class="btn btn-ghost btn-sm font-black text-[10px] uppercase tracking-widest text-muted-foreground" @click="close">
             Cancel
           </button>
           <button type="button" class="btn btn-neutral btn-sm px-6 rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-gray-200"
