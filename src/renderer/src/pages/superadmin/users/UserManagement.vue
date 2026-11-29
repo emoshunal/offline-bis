@@ -7,7 +7,7 @@
           <div class="flex items-center justify-between mb-2">
             <div>
               <h1 class="text-xl font-black">User Management</h1>
-              <p class="text-sm text-base-content/60">Create accounts, change roles, reset passwords, and lock access.</p>
+              <p class="text-sm text-muted-foreground">Create accounts, change roles, reset passwords, and lock access.</p>
             </div>
             <IconButton icon="plus" @click="openAddModal" />
           </div>

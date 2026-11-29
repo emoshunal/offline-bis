@@ -2,11 +2,11 @@
   <div class="flex flex-wrap justify-between items-end py-4 gap-3">
     <div class="flex items-end gap-3">
       <div class="flex flex-col">
-        <label class="text-xs text-gray-600 mb-1">From</label>
+        <label class="text-xs text-muted-foreground mb-1">From</label>
         <input type="date" v-model="startDate" class="rounded-md px-2 input input-sm text-sm" />
       </div>
       <div class="flex flex-col">
-        <label class="text-xs text-gray-600 mb-1">To</label>
+        <label class="text-xs text-muted-foreground mb-1">To</label>
         <input type="date" v-model="endDate" class="rounded-md px-2 input input-sm text-sm" />
       </div>
       <button @click="clearDateRange" class="rounded-md btn btn-sm btn-neutral btn-outline">
@@ -16,7 +16,7 @@
 
     <div class="flex items-end">
       <label
-        class="input flex items-center gap-2 border border-gray-300 rounded-md px-2 py-1 text-sm focus-within:ring focus-within:ring-blue-300"
+        class="input flex items-center gap-2 border border-input rounded-md px-2 py-1 text-sm focus-within:ring focus-within:ring-blue-300"
       >
         <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
           <g
@@ -75,7 +75,7 @@
             'px-2 py-1 rounded-full text-xs font-semibold',
             props.row.status?.toLowerCase() === 'active'
               ? 'bg-green-100 text-green-700'
-              : 'bg-red-100 text-gray-700'
+              : 'bg-red-100 text-foreground'
           ]"
         >
           {{ props.row.status.charAt(0).toUpperCase() + props.row.status.slice(1).toLowerCase() }}
@@ -87,7 +87,7 @@
         <div class="dropdown dropdown-left dropdown-center">
           <div tabindex="0" role="button" class="rounded-full hover:bg-gray-200 cursor-pointer">
             <svg
-              class="w-6 h-6 text-gray-800 dark:text-white"
+              class="w-6 h-6 text-foreground dark:text-white"
               aria-hidden="true"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -105,10 +105,10 @@
           </div>
           <ul
             tabindex="0"
-            class="dropdown-content menu bg-base-100 rounded-box z-[9999] w-40 p-2 shadow border-1 border-gray-200"
+            class="dropdown-content menu bg-base-100 rounded-box z-[9999] w-40 p-2 shadow border-1 border-hair"
           >
             <li><a @click="$emit('edit', props.row)">Edit</a></li>
-            <hr class="my-1 border-gray-300" />
+            <hr class="my-1 border-input" />
             <li><a @click="openDeleteModal(props.row.business_permit_id)">Delete</a></li>
             <li><a @click="gotoPrintPreview(props.row)">Preview</a></li>
           </ul>

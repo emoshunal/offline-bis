@@ -18,7 +18,7 @@
           <div class="flex-1 min-w-0">
             <p class="font-mono text-xs text-primary font-bold">{{ pet.registration_no }}</p>
             <h3 class="text-3xl font-black tracking-tight truncate">{{ pet.name }}</h3>
-            <p class="text-sm text-base-content/60">
+            <p class="text-sm text-muted-foreground">
               {{ pet.species }}<template v-if="pet.breed"> · {{ pet.breed }}</template>
               <template v-if="pet.sex"> · {{ pet.sex }}</template> · {{ ageFrom(pet.birth_date) }}
             </p>
@@ -32,37 +32,37 @@
             <div class="bg-white p-2 rounded-xl border border-base-300">
               <QrcodeVue :value="pet.registration_no" :size="96" level="M" />
             </div>
-            <span class="text-[9px] text-base-content/50 uppercase">Scan to verify</span>
+            <span class="text-[9px] text-muted-foreground uppercase">Scan to verify</span>
           </div>
         </div>
 
         <!-- Details -->
         <div class="grid sm:grid-cols-2 gap-4 text-sm">
-          <div class="bg-base-200/60 rounded-xl p-4">
-            <p class="text-[10px] font-black uppercase tracking-widest text-base-content/50 mb-1">Owner</p>
+          <div class="bg-muted/60 rounded-xl p-4">
+            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Owner</p>
             <p class="font-bold">{{ pet.owner_name }}</p>
-            <p class="text-base-content/70">{{ pet.owner_contact || 'No contact number' }}</p>
-            <p class="text-base-content/70">{{ pet.owner_address || '' }}</p>
+            <p class="text-muted-foreground">{{ pet.owner_contact || 'No contact number' }}</p>
+            <p class="text-muted-foreground">{{ pet.owner_address || '' }}</p>
             <span v-if="pet.owner_resident_id" class="badge badge-primary badge-soft badge-sm mt-1">Registered resident</span>
           </div>
-          <div class="bg-base-200/60 rounded-xl p-4">
-            <p class="text-[10px] font-black uppercase tracking-widest text-base-content/50 mb-1">Description</p>
+          <div class="bg-muted/60 rounded-xl p-4">
+            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Description</p>
             <p>Color: <b>{{ pet.color || '—' }}</b> · Weight: <b>{{ pet.weight ? pet.weight + ' kg' : '—' }}</b></p>
-            <p class="text-base-content/70">{{ pet.markings || 'No distinguishing marks recorded.' }}</p>
-            <p v-if="pet.remarks" class="text-base-content/70 mt-1 italic">{{ pet.remarks }}</p>
+            <p class="text-muted-foreground">{{ pet.markings || 'No distinguishing marks recorded.' }}</p>
+            <p v-if="pet.remarks" class="text-muted-foreground mt-1 italic">{{ pet.remarks }}</p>
           </div>
         </div>
 
         <!-- Vaccinations -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <h4 class="font-black text-sm uppercase tracking-widest text-base-content/60">Vaccination History</h4>
+            <h4 class="font-black text-sm uppercase tracking-widest text-muted-foreground">Vaccination History</h4>
             <button class="btn btn-xs btn-primary btn-soft" @click="showVaxForm = !showVaxForm">
               {{ showVaxForm ? 'Cancel' : '+ Add vaccination' }}
             </button>
           </div>
 
-          <form v-if="showVaxForm" class="grid sm:grid-cols-4 gap-2 bg-base-200/60 p-3 rounded-xl mb-3" @submit.prevent="addVax">
+          <form v-if="showVaxForm" class="grid sm:grid-cols-4 gap-2 bg-muted/60 p-3 rounded-xl mb-3" @submit.prevent="addVax">
             <select v-model="vax.vaccine" class="select select-sm" required>
               <option v-for="v in VACCINES" :key="v">{{ v }}</option>
             </select>
@@ -83,7 +83,7 @@
                 <td>{{ v.administered_by || '—' }}</td>
                 <td class="text-right"><button class="btn btn-xs btn-ghost text-error" @click="removeVax(v)">Remove</button></td>
               </tr>
-              <tr v-if="!pet.vaccinations.length"><td colspan="5" class="text-center text-base-content/50 py-4">No vaccinations recorded.</td></tr>
+              <tr v-if="!pet.vaccinations.length"><td colspan="5" class="text-center text-muted-foreground py-4">No vaccinations recorded.</td></tr>
             </tbody>
           </table>
         </div>

@@ -4,7 +4,7 @@
       <div>
         <p class="text-[10px] font-black uppercase tracking-[0.25em] text-secondary">Animal Registry</p>
         <h1 class="text-3xl font-black">Verify an Animal</h1>
-        <p class="text-sm text-base-content/60">Scan the QR on the animal's ID tag, or type the registration number.</p>
+        <p class="text-sm text-muted-foreground">Scan the QR on the animal's ID tag, or type the registration number.</p>
       </div>
       <RouterLink to="/pet-registration" class="btn btn-ghost btn-sm">← Back to registry</RouterLink>
     </div>
@@ -27,7 +27,7 @@
           <select v-if="cameras.length > 1" v-model="cameraId" class="select select-sm" @change="restart">
             <option v-for="c in cameras" :key="c.deviceId" :value="c.deviceId">{{ c.label || 'Camera' }}</option>
           </select>
-          <span v-if="scanning" class="text-xs text-base-content/50 ml-auto flex items-center gap-1">
+          <span v-if="scanning" class="text-xs text-muted-foreground ml-auto flex items-center gap-1">
             <span class="w-2 h-2 rounded-full bg-success animate-pulse"></span> Looking for a QR code…
           </span>
         </div>
@@ -35,7 +35,7 @@
 
       <!-- Manual / USB scanner -->
       <div class="md:col-span-2 bg-base-100 border border-base-300 rounded-2xl p-5 space-y-3">
-        <h2 class="font-black text-sm uppercase tracking-widest text-base-content/60">Registration number</h2>
+        <h2 class="font-black text-sm uppercase tracking-widest text-muted-foreground">Registration number</h2>
         <form class="flex flex-col gap-2" @submit.prevent="lookup(manual)">
           <input
             ref="manualInput"
@@ -46,13 +46,13 @@
           />
           <button class="btn btn-primary btn-sm" :disabled="!manual.trim()">Look up</button>
         </form>
-        <p class="text-[11px] text-base-content/50">
+        <p class="text-[11px] text-muted-foreground">
           A USB barcode/QR scanner works here too: click the box and scan.
         </p>
         <div v-if="notFound" role="alert" class="alert alert-error alert-soft text-sm">{{ notFound }}</div>
 
         <div v-if="history.length" class="pt-2 border-t border-base-300">
-          <p class="text-[10px] font-black uppercase tracking-widest text-base-content/50 mb-1">Recent scans</p>
+          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Recent scans</p>
           <ul class="space-y-1">
             <li v-for="h in history" :key="h">
               <button class="link link-primary font-mono text-xs" @click="lookup(h)">{{ h }}</button>
