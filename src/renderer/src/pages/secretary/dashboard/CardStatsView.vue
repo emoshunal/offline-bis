@@ -2,20 +2,21 @@
   <div class="space-y-4">
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
       <RouterLink
-        v-for="card in cards"
+        v-for="(card, i) in cards"
         :key="card.label"
         :to="card.to"
-        class="group relative overflow-hidden bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all"
+        class="group relative overflow-hidden rounded-xl border border-hair bg-card p-5 shadow-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 animate-rise"
+        :style="{ animationDelay: i * 60 + 'ms' }"
       >
-        <div class="absolute inset-x-0 top-0 h-1" :style="{ background: card.color }"></div>
+        <div class="absolute inset-x-0 top-0 h-1 transition-all group-hover:h-1.5" :style="{ background: card.color }"></div>
         <div class="flex items-start justify-between">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">{{ card.label }}</p>
-            <p class="text-3xl font-black text-slate-800 mt-1">{{ format(card.value) }}</p>
+            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{{ card.label }}</p>
+            <p class="text-3xl font-black text-foreground mt-1">{{ format(card.value) }}</p>
             <p class="text-[11px] font-semibold mt-1" :class="card.noteClass">{{ card.note }}</p>
           </div>
           <div
-            class="w-11 h-11 rounded-xl grid place-items-center"
+            class="w-11 h-11 rounded-xl grid place-items-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
             :style="{ background: card.color + '14', color: card.color }"
           >
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-6 h-6">
@@ -28,14 +29,15 @@
 
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
       <div
-        v-for="chip in chips"
+        v-for="(chip, i) in chips"
         :key="chip.label"
-        class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-4 py-3"
+        class="flex items-center justify-between rounded-xl border border-hair bg-card px-4 py-3 transition-colors hover:border-primary-solid/30 animate-rise"
+        :style="{ animationDelay: 240 + i * 60 + 'ms' }"
       >
-        <span class="text-[10px] font-black uppercase tracking-widest text-slate-500">{{ chip.label }}</span>
-        <span class="text-sm font-black text-slate-800">
+        <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{{ chip.label }}</span>
+        <span class="text-sm font-black text-foreground">
           {{ format(chip.value) }}
-          <span class="text-[10px] font-bold text-slate-400 ml-1">{{ chip.pct }}%</span>
+          <span class="text-[10px] font-bold text-muted-foreground ml-1">{{ chip.pct }}%</span>
         </span>
       </div>
     </div>

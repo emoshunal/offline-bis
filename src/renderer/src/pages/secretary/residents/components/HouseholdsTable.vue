@@ -1,77 +1,25 @@
 <template>
   <div>
     <!-- SEARCH -->
-    <div class="flex justify-between mb-4">
-      <div class="flex items-end">
-        <label
-          class="input flex items-center gap-2 border border-gray-300 rounded-md px-2 py-1 text-sm focus-within:ring focus-within:ring-blue-300"
-        >
-          <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <g
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              stroke-width="2.5"
-              fill="none"
-              stroke="currentColor"
-            >
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </g>
-          </svg>
-          <input
-            type="search"
-            v-model="search"
-            class="grow focus:outline-none min-w-[300px]"
-            placeholder="Search household/family head"
-          />
-          <kbd class="kbd kbd-sm">⌘</kbd>
-          <kbd class="kbd kbd-sm">K</kbd>
-        </label>
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+      <div class="relative">
+        <Search class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+        <Input v-model="search" placeholder="Search household / family head" class="h-9 w-80 pl-9 text-sm" />
       </div>
-      <div class="flex items-center justify-center gap-2">
-        <button class="btn btn-sm btn-success rounded-lg text-white" @click="exportXLS">
-          <svg
-            class="w-5 h-5 text-gray-100 dark:text-white"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M5 10V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1v6M5 19v1a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1M10 3v4a1 1 0 0 1-1 1H5m2.665 9H6.647A1.647 1.647 0 0 1 5 15.353v-1.706A1.647 1.647 0 0 1 6.647 12h1.018M16 12l1.443 4.773L19 12m-6.057-.152-.943-.02a1.34 1.34 0 0 0-1.359 1.22 1.32 1.32 0 0 0 1.172 1.421l.536.059a1.273 1.273 0 0 1 1.226 1.718c-.2.571-.636.754-1.337.754h-1.13"
-            /></svg>Excel
-        </button>
-        <button class="btn btn-sm btn-error rounded-lg text-white" @click="exportPDF">
-          <svg
-            class="w-5 h-5 text-gray-100 dark:text-white"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M5 17v-5h1.5a1.5 1.5 0 1 1 0 3H5m12 2v-5h2m-2 3h2M5 10V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1v6M5 19v1a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1M10 3v4a1 1 0 0 1-1 1H5m6 4v5h1.375A1.627 1.627 0 0 0 14 15.375v-1.75A1.627 1.627 0 0 0 12.375 12H11Z"
-            /></svg>PDF
-        </button>
+      <div class="flex items-center gap-2">
+        <Button variant="outline" size="sm" @click="exportXLS">
+          <FileSpreadsheet class="size-4 text-success" /> Excel
+        </Button>
+        <Button variant="outline" size="sm" @click="exportPDF">
+          <FileText class="size-4 text-destructive" /> PDF
+        </Button>
       </div>
     </div>
 
     <!-- TABLE -->
-    <div class="overflow-y-auto max-h-[65vh] rounded-box border border-base-content/5">
+    <div class="overflow-y-auto max-h-[65vh] rounded-xl border border-hair">
       <table class="table table-zebra w-full table-md">
-        <thead class="bg-gray-200">
+        <thead class="bg-muted">
           <tr>
             <th @click="sortBy('household_head')" class="cursor-pointer">
               <div class="tooltip tooltip-right" data-tip="Sort household head">
@@ -80,7 +28,7 @@
                   <span v-if="sortField === 'household_head'">
                     <span v-if="sortDirection === 'asc'"
                       ><svg
-                        class="w-4 h-4 text-gray-600 dark:text-white"
+                        class="w-4 h-4 text-muted-foreground dark:text-white"
                         aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -99,7 +47,7 @@
                     </span>
                     <span v-else-if="sortDirection === 'desc'"
                       ><svg
-                        class="w-4 h-4 text-gray-600 dark:text-white"
+                        class="w-4 h-4 text-muted-foreground dark:text-white"
                         aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -137,7 +85,7 @@
           <template v-for="household in paginatedHouseholds" :key="household.household_id">
             <!-- Household Head Row -->
             <tr>
-              <td class="bg-gray-100">  
+              <td class="bg-muted">  
                 <span class="flex items-center gap-2">
                   <svg
                     class="w-5 h-5 text-blue-400 dark:text-white"
@@ -157,18 +105,13 @@
                   Household
                 </span>
               </td>
-              <td class="bg-gray-100">
+              <td class="bg-muted">
                 {{ household.housing_type }} / {{ household.ownership_status }} / Water:
                 {{ household.water_system_status }}
                 <br />
               </td>
-              <td colspan="4" class="bg-gray-100 text-right">
-                <button
-                  class="btn btn-neutral btn-sm rounded-xl"
-                  @click="viewEachHousehold(household.household_id)"
-                >
-                  View
-                </button>
+              <td colspan="4" class="bg-muted text-right">
+                <Button variant="outline" size="sm" @click="viewEachHousehold(household.household_id)">View</Button>
               </td>
             </tr>
 
@@ -287,6 +230,8 @@
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
+import { Search, FileSpreadsheet, FileText } from 'lucide-vue-next'
+import { Button, Input } from '../../../../components/ui'
 import { useRouter } from 'vue-router'
 import { useResidents } from '../../../../composables/useResidents'
 import { exportHouseholdsToPDF } from '../../../../utils/exportPdf'

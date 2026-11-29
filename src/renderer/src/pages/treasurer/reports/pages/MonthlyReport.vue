@@ -3,7 +3,7 @@
     <div class="flex flex-wrap justify-between items-end gap-3 print:hidden">
       <div>
         <h1 class="text-2xl font-black">Monthly Report</h1>
-        <p class="text-sm text-base-content/60">Collections and disbursements for one month, with the treasurer's remarks.</p>
+        <p class="text-sm text-muted-foreground">Collections and disbursements for one month, with the treasurer's remarks.</p>
       </div>
       <div class="flex gap-2">
         <select v-model.number="month" class="select select-sm w-36">
@@ -26,7 +26,7 @@
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div v-for="c in cards" :key="c.label" class="bg-base-100 border border-base-300 rounded-2xl p-4">
-        <p class="text-[10px] font-black uppercase tracking-widest text-base-content/50">{{ c.label }}</p>
+        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{{ c.label }}</p>
         <p class="text-lg font-black mt-1" :class="c.tone">{{ c.value }}</p>
       </div>
     </div>
@@ -41,7 +41,7 @@
               <td>{{ formatDate(i.date) }}</td><td class="font-mono">{{ i.or_number }}</td><td>{{ i.payer }}</td>
               <td>{{ i.category }}</td><td class="text-right tabular-nums">{{ peso(i.amount) }}</td>
             </tr>
-            <tr v-if="s && !s.incomeItems.length"><td colspan="5" class="text-center py-6 text-base-content/50">No collections this month</td></tr>
+            <tr v-if="s && !s.incomeItems.length"><td colspan="5" class="text-center py-6 text-muted-foreground">No collections this month</td></tr>
           </tbody>
           <tfoot><tr><th colspan="4">Total</th><th class="text-right">{{ peso(s?.totalIncome) }}</th></tr></tfoot>
         </table>
@@ -55,7 +55,7 @@
               <td>{{ formatDate(e.date) }}</td><td class="font-mono">{{ e.voucher_no }}</td><td>{{ e.payee }}</td>
               <td>{{ e.category || '—' }}</td><td class="text-right tabular-nums">{{ peso(e.amount) }}</td>
             </tr>
-            <tr v-if="s && !s.expenseItems.length"><td colspan="5" class="text-center py-6 text-base-content/50">No disbursements this month</td></tr>
+            <tr v-if="s && !s.expenseItems.length"><td colspan="5" class="text-center py-6 text-muted-foreground">No disbursements this month</td></tr>
           </tbody>
           <tfoot><tr><th colspan="4">Total</th><th class="text-right">{{ peso(s?.totalExpenses) }}</th></tr></tfoot>
         </table>

@@ -3,11 +3,11 @@
 
         <div class="flex items-end gap-3">
             <div class="flex flex-col">
-                <label class="text-xs text-gray-600 mb-1">From</label>
+                <label class="text-xs text-muted-foreground mb-1">From</label>
                 <input type="date" v-model="startDate" class="rounded-md px-2 input input-sm text-sm" />
             </div>
             <div class="flex flex-col">
-                <label class="text-xs text-gray-600 mb-1">To</label>
+                <label class="text-xs text-muted-foreground mb-1">To</label>
                 <input type="date" v-model="endDate" class="rounded-md px-2 input input-sm text-sm" />
             </div>
             <button @click="clearDateRange" class="rounded-md btn btn-sm btn-neutral btn-outline">
@@ -18,7 +18,7 @@
 
         <div class="flex items-end">
             <label
-                class="input flex items-center gap-2 border border-gray-300 rounded-md px-2 py-1 text-sm focus-within:ring focus-within:ring-blue-300">
+                class="input flex items-center gap-2 border border-input rounded-md px-2 py-1 text-sm focus-within:ring focus-within:ring-blue-300">
                 <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none"
                         stroke="currentColor">
@@ -50,14 +50,14 @@
             <template v-if="props.column.field === 'actions'">
                 <div class="dropdown dropdown-left dropdown-center ">
                     <div tabindex="0" role="button" class="rounded-full hover:bg-gray-200 cursor-pointer">
-                        <svg class="w-6 h-6 text-gray-800 dark:text-white" xmlns="http://www.w3.org/2000/svg" width="24"
+                        <svg class="w-6 h-6 text-foreground dark:text-white" xmlns="http://www.w3.org/2000/svg" width="24"
                             height="24" fill="none" viewBox="0 0 24 24">
                             <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
                                 d="M12 6h.01M12 12h.01M12 18h.01" />
                         </svg>
                     </div>
                     <ul tabindex="0"
-                        class="dropdown-content menu bg-base-100 rounded-box z-[9999] w-40 p-2 shadow border-1 border-gray-200">
+                        class="dropdown-content menu bg-base-100 rounded-box z-[9999] w-40 p-2 shadow border-1 border-hair">
                         <li><a @click="gotoPrintPreview(props.row)">Preview</a></li>
                     </ul>
                 </div>

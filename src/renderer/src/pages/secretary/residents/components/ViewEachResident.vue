@@ -55,7 +55,7 @@
             <div>
               <button class="btn btn-circle btn-ghost">
                 <svg
-                  class="w-6 h-6 text-gray-600 dark:text-white"
+                  class="w-6 h-6 text-muted-foreground dark:text-white"
                   aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
@@ -77,31 +77,31 @@
           <hr class="my-2 text-gray-200" />
           <div class="rounded-2xl bg-base-200 p-4 flex justify-between gap-4">
             <div>
-              <p class="text-xs text-gray-600">Gender</p>
-              <p class="font-medium text-gray-800 flex items-center">{{ resident.gender }}</p>
+              <p class="text-xs text-muted-foreground">Gender</p>
+              <p class="font-medium text-foreground flex items-center">{{ resident.gender }}</p>
             </div>
           </div>
           <div class="rounded-2xl bg-base-200 p-4">
-            <p class="text-xs text-gray-600">Birthdate</p>
-            <p class="font-medium text-gray-800 flex items-center">
+            <p class="text-xs text-muted-foreground">Birthdate</p>
+            <p class="font-medium text-foreground flex items-center">
               {{ formatDate(resident.dob) }}
             </p>
           </div>
           <div class="rounded-2xl bg-base-200 p-4">
-            <p class="text-xs text-gray-600">Place of Birth</p>
-            <p class="font-medium text-gray-800 flex items-center capitalize">
+            <p class="text-xs text-muted-foreground">Place of Birth</p>
+            <p class="font-medium text-foreground flex items-center capitalize">
               {{ resident.pob }}
             </p>
           </div>
           <div class="rounded-2xl bg-base-200 p-4">
-            <p class="text-xs text-gray-600">Civil Status</p>
-            <p class="font-medium text-gray-800 flex items-center">
+            <p class="text-xs text-muted-foreground">Civil Status</p>
+            <p class="font-medium text-foreground flex items-center">
               {{ resident.marital_status }}
             </p>
           </div>
           <!-- <div class="rounded-2xl bg-base-200 p-4">
-            <p class="text-xs text-gray-600">Citizenship</p>
-            <p class="font-medium text-gray-800 flex items-center capitalize">
+            <p class="text-xs text-muted-foreground">Citizenship</p>
+            <p class="font-medium text-foreground flex items-center capitalize">
               {{ resident.citizenship }}
             </p>
           </div> -->
@@ -110,7 +110,7 @@
 
       <div class="card bg-base-100 shadow-sm">
         <div class="card-body">
-          <p class="font-bold text-gray-600 flex items-center gap-2">
+          <p class="font-bold text-muted-foreground flex items-center gap-2">
             <svg
               class="w-6 h-6 text-blue-400 dark:text-white"
               aria-hidden="true"
@@ -215,7 +215,7 @@
                 <!-- Left: Text -->
                 <div class="flex flex-col justify-center">
                   <h2 class="text-3xl text-purple-400 font-semibold">8</h2>
-                  <p class="text-sm text-gray-500">Requested Certificates</p>
+                  <p class="text-sm text-muted-foreground">Requested Certificates</p>
                 </div>
 
                 <!-- Right: Icon -->
@@ -253,7 +253,7 @@
                 <!-- Left: Text -->
                 <div class="flex flex-col justify-center">
                   <h2 class="text-3xl text-blue-500 font-semibold">{{ numberOfFamilyMembers }}</h2>
-                  <p class="text-sm text-gray-500">Family Members</p>
+                  <p class="text-sm text-muted-foreground">Family Members</p>
                 </div>
 
                 <!-- Right: Icon -->
@@ -292,7 +292,7 @@
                 <!-- Left: Text -->
                 <div class="flex flex-col justify-center">
                   <h2 class="text-3xl text-orange-500 font-semibold">{{ numberOfVotersInFamily }}</h2>
-                  <p class="text-sm text-gray-500">Voters in the Family</p>
+                  <p class="text-sm text-muted-foreground">Voters in the Family</p>
                 </div>
 
                 <!-- Right: Icon -->
@@ -332,7 +332,7 @@
         <div class="flex items-start justify-center gap-6">
           <div class="card bg-base-100 shadow-sm w-1/2">
             <div class="card-body">
-              <p class="flex text-gray-600 font-bold items-center gap-2">
+              <p class="flex text-muted-foreground font-bold items-center gap-2">
                 <svg
                   class="w-6 h-6 text-blue-400 dark:text-white"
                   aria-hidden="true"
@@ -351,25 +351,25 @@
               <hr class="my-2 text-gray-200" />
               <div class="space-y-4">
                 <div>
-                  <p class="text-sm text-gray-600 text-xs">Phone Number</p>
-                  <p class="font-medium text-gray-800">{{ resident.phone || 'N/A' }}</p>
+                  <p class="text-sm text-muted-foreground text-xs">Phone Number</p>
+                  <p class="font-medium text-foreground">{{ resident.phone || 'N/A' }}</p>
                 </div>
                 <div>
-                  <p class="text-sm text-gray-600 text-xs">Home Location</p>
-                  <p class="font-medium text-gray-800">
+                  <p class="text-sm text-muted-foreground text-xs">Home Location</p>
+                  <p class="font-medium text-foreground">
                     #{{ resident.house_no_st }} {{ resident.sitio }}
                   </p>
                 </div>
                 <div>
-                  <p class="text-sm text-gray-600 text-xs">Resident Since</p>
-                  <p class="font-medium text-gray-800">{{ formatDate(resident.resident_since) }}</p>
+                  <p class="text-sm text-muted-foreground text-xs">Resident Since</p>
+                  <p class="font-medium text-foreground">{{ formatDate(resident.resident_since) }}</p>
                 </div>
               </div>
             </div>
           </div>
           <div class="card bg-base-100 shadow-sm w-1/2">
             <div class="card-body">
-              <p class="flex text-gray-600 font-bold items-center gap-2">
+              <p class="flex text-muted-foreground font-bold items-center gap-2">
                 <svg
                   class="w-6 h-6 text-blue-400 dark:text-white"
                   aria-hidden="true"
@@ -390,7 +390,7 @@
               <hr class="my-2 text-gray-200" />
               <div class="space-y-2">
                 <div class="flex justify-center items-center gap-4">
-                  <p class="text-gray-600">Voter Registration</p>
+                  <p class="text-muted-foreground">Voter Registration</p>
                   <div>
                     <p
                       class="badge badge-sm"
@@ -404,7 +404,7 @@
                   </div>
                 </div>
                 <div class="flex justify-center items-center gap-4">
-                  <p class="text-gray-600">Senior Citizen</p>
+                  <p class="text-muted-foreground">Senior Citizen</p>
                   <div>
                     <p
                       class="badge badge-sm"
@@ -418,7 +418,7 @@
                   </div>
                 </div>
                 <div class="flex justify-center items-center gap-4">
-                  <p class="text-gray-600">PWD</p>
+                  <p class="text-muted-foreground">PWD</p>
                   <div>
                     <p
                       class="badge badge-sm"
@@ -432,7 +432,7 @@
                   </div>
                 </div>
                 <div class="flex justify-center items-center gap-4">
-                  <p class="text-gray-600">4Ps Beneficiary</p>
+                  <p class="text-muted-foreground">4Ps Beneficiary</p>
                   <div>
                     <p
                       class="badge badge-sm"
@@ -446,7 +446,7 @@
                   </div>
                 </div>
                 <div class="flex justify-center items-center gap-4">
-                  <p class="text-gray-600">Vaccination</p>
+                  <p class="text-muted-foreground">Vaccination</p>
                   <div>
                     <p
                       class="badge badge-sm"
@@ -470,7 +470,7 @@
         </div>
         <div class="card bg-base-100 shadow-sm">
           <div class="card-body">
-            <p class="flex text-gray-600 font-bold items-center gap-2">
+            <p class="flex text-muted-foreground font-bold items-center gap-2">
               <svg
                 class="w-6 h-6 text-blue-400 dark:text-white"
                 aria-hidden="true"
@@ -524,7 +524,7 @@
           class="card bg-base-100 shadow-sm" 
         >
           <div class="card-body">
-            <p class="flex text-gray-600 font-bold items-center gap-2">
+            <p class="flex text-muted-foreground font-bold items-center gap-2">
               <svg
                 class="w-6 h-6 text-blue-400 dark:text-white"
                 aria-hidden="true"

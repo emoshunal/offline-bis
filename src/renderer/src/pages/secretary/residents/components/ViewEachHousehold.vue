@@ -4,7 +4,7 @@
     <div class="flex justify-between items-center">
       <h2 class="text-2xl font-semibold flex items-center gap-2">
         <svg
-          class="w-8 h-8 text-gray-800 dark:text-white"
+          class="w-8 h-8 text-foreground dark:text-white"
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -26,23 +26,23 @@
     </div>
 
     <!-- Household Info -->
-    <div class="card bg-base-100 shadow-md border border-gray-200">
+    <div class="card bg-base-100 shadow-md border border-hair">
       <div class="card-body grid md:grid-cols-4 gap-4 text-sm">
         <div>
-          <span class="font-medium text-gray-600">Housing Type:</span>
-          <p class="text-gray-800">{{ household?.housing_type || 'N/A' }}</p>
+          <span class="font-medium text-muted-foreground">Housing Type:</span>
+          <p class="text-foreground">{{ household?.housing_type || 'N/A' }}</p>
         </div>
         <div>
-          <span class="font-medium text-gray-600">Ownership Status:</span>
-          <p class="text-gray-800">{{ household?.ownership_status || 'N/A' }}</p>
+          <span class="font-medium text-muted-foreground">Ownership Status:</span>
+          <p class="text-foreground">{{ household?.ownership_status || 'N/A' }}</p>
         </div>
          <div>
-          <span class="font-medium text-gray-600">Water System Status</span>
-          <p class="text-gray-800">{{ household?.water_system_status || 'N/A' }}</p>
+          <span class="font-medium text-muted-foreground">Water System Status</span>
+          <p class="text-foreground">{{ household?.water_system_status || 'N/A' }}</p>
         </div>
         <div>
-          <span class="font-medium text-gray-600">Head of Household:</span>
-          <p class="text-gray-800 capitalize">
+          <span class="font-medium text-muted-foreground">Head of Household:</span>
+          <p class="text-foreground capitalize">
             {{ getHouseholdHeadName() || 'Unknown' }}
           </p>
         </div>
@@ -51,12 +51,12 @@
 
     <!-- Families -->
     <div class="space-y-4">
-      <h3 class="text-xl font-semibold text-gray-800">Families in this Household</h3>
+      <h3 class="text-xl font-semibold text-foreground">Families in this Household</h3>
 
       <div
         v-for="family in household?.families || []"
         :key="family.family_id"
-        class="collapse collapse-arrow bg-base-100 border border-gray-200 shadow-sm"
+        class="collapse collapse-arrow bg-base-100 border border-hair shadow-sm"
       >
         <input type="checkbox" />
         <div class="collapse-title text-lg font-medium flex items-center justify-between">
@@ -78,7 +78,7 @@
               />
             </svg>
             <div class="flex flex-col gap-1">
-              <span class="text-sm text-gray-500 capitalize">
+              <span class="text-sm text-muted-foreground capitalize">
                 {{ getFamilyHeadName(family) || 'N/A' }}
               </span>
               <span class="badge badge-accent badge-xs text-white">Head of the family</span>
@@ -90,7 +90,7 @@
           <div class="overflow-x-auto mt-2">
             <table class="table table-zebra w-full text-sm">
               <thead>
-                <tr class="bg-base-200 text-gray-600 uppercase text-xs">
+                <tr class="bg-base-200 text-muted-foreground uppercase text-xs">
                   <th>Name</th>
                   <th>Gender</th>
                   <th>Age</th>
@@ -125,7 +125,7 @@
                     <div class="dropdown dropdown-left">
                       <button class="btn btn-sm btn-ghost btn-circle">
                         <svg
-                          class="w-6 h-6 text-gray-800 dark:text-white"
+                          class="w-6 h-6 text-foreground dark:text-white"
                           aria-hidden="true"
                           xmlns="http://www.w3.org/2000/svg"
                           width="24"

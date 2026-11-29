@@ -22,7 +22,7 @@
         </div>
         <input type="file" accept="image/*" class="file-input file-input-sm w-full" @change="onPhoto" />
         <button v-if="form.photo" type="button" class="btn btn-xs btn-ghost" @click="form.photo = null">Remove photo</button>
-        <p class="text-[11px] text-base-content/50 text-center">Photos are resized automatically to keep the database small.</p>
+        <p class="text-[11px] text-muted-foreground text-center">Photos are resized automatically to keep the database small.</p>
 
         <div class="w-full border-t border-base-300 pt-4 space-y-3">
           <label class="flex flex-col gap-1">
@@ -41,7 +41,7 @@
       <!-- Animal details -->
       <div class="lg:col-span-2 space-y-6">
         <section class="bg-base-100 border border-base-300 rounded-2xl p-6">
-          <h2 class="font-black text-sm uppercase tracking-widest text-base-content/60 mb-4">Animal Details</h2>
+          <h2 class="font-black text-sm uppercase tracking-widest text-muted-foreground mb-4">Animal Details</h2>
           <div class="grid md:grid-cols-3 gap-4">
             <label class="flex flex-col gap-1 md:col-span-2">
               <span class="text-xs font-bold">Name <span class="text-error">*</span></span>
@@ -86,7 +86,7 @@
 
         <section class="bg-base-100 border border-base-300 rounded-2xl p-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="font-black text-sm uppercase tracking-widest text-base-content/60">Owner</h2>
+            <h2 class="font-black text-sm uppercase tracking-widest text-muted-foreground">Owner</h2>
             <span v-if="form.owner_resident_id" class="badge badge-primary badge-soft">Linked to resident record</span>
           </div>
           <div class="relative mb-4">
@@ -100,7 +100,7 @@
               <li v-for="r in ownerResults" :key="r.resident_id">
                 <a @click="pickOwner(r)">
                   <span class="font-bold">{{ r.resident_name }}</span>
-                  <span class="text-xs text-base-content/50">{{ r.address }}</span>
+                  <span class="text-xs text-muted-foreground">{{ r.address }}</span>
                 </a>
               </li>
             </ul>

@@ -61,7 +61,7 @@
     <div class="my-2 flex justify-between items-center">
       <button class="btn btn-accent btn-circle" @click="openAdd">
         <svg
-          class="w-4 h-4 text-gray-800 dark:text-white"
+          class="w-4 h-4 text-foreground dark:text-white"
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -83,7 +83,7 @@
       <div class="bg-white rounded-lg w-full max-w-lg p-6 relative">
         <div class="flex justify-between items-center mb-4">
           <h2 class="text-xl font-semibold">Add New Business Permit</h2>
-          <button @click="closeModal" class="text-gray-500 hover:text-gray-800">✕</button>
+          <button @click="closeModal" class="text-muted-foreground hover:text-foreground">✕</button>
         </div>
 
         <form @submit.prevent="submitPermit" class="space-y-4">

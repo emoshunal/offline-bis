@@ -3,7 +3,7 @@
     <div class="flex flex-wrap justify-between items-end gap-3">
       <div>
         <h1 class="text-2xl font-black">Financial Summary</h1>
-        <p class="text-sm text-base-content/60">{{ periodLabel }} · income from valid receipts, expenses from Approved/Paid vouchers</p>
+        <p class="text-sm text-muted-foreground">{{ periodLabel }} · income from valid receipts, expenses from Approved/Paid vouchers</p>
       </div>
       <div class="flex gap-2">
         <select v-model="period" class="select select-sm w-36">
@@ -21,7 +21,7 @@
 
     <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
       <div v-for="c in cards" :key="c.label" class="bg-base-100 border border-base-300 rounded-2xl p-4 shadow-sm">
-        <p class="text-[10px] font-black uppercase tracking-widest text-base-content/50">{{ c.label }}</p>
+        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{{ c.label }}</p>
         <p class="text-lg font-black mt-1" :class="c.tone">{{ c.value }}</p>
       </div>
     </div>
@@ -35,7 +35,7 @@
         <h2 class="font-bold mb-3">Expenses by Category</h2>
         <div class="h-72 relative">
           <canvas ref="pieCanvas"></canvas>
-          <p v-if="s && !s.expenseByCategory.length" class="absolute inset-0 grid place-items-center text-sm text-base-content/50">
+          <p v-if="s && !s.expenseByCategory.length" class="absolute inset-0 grid place-items-center text-sm text-muted-foreground">
             No expenses in this period
           </p>
         </div>
@@ -54,9 +54,9 @@
               <td>{{ r.label }}</td>
               <td class="text-right">{{ r.count }}</td>
               <td class="text-right tabular-nums">{{ peso(r.amount) }}</td>
-              <td class="text-right text-base-content/60">{{ t.total ? ((r.amount / t.total) * 100).toFixed(1) : 0 }}%</td>
+              <td class="text-right text-muted-foreground">{{ t.total ? ((r.amount / t.total) * 100).toFixed(1) : 0 }}%</td>
             </tr>
-            <tr v-if="!t.rows.length"><td colspan="4" class="text-center text-base-content/50 py-6">None in this period</td></tr>
+            <tr v-if="!t.rows.length"><td colspan="4" class="text-center text-muted-foreground py-6">None in this period</td></tr>
           </tbody>
           <tfoot v-if="t.rows.length">
             <tr><th>Total</th><th></th><th class="text-right">{{ peso(t.total) }}</th><th></th></tr>

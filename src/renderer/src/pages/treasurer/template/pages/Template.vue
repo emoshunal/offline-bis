@@ -2,7 +2,7 @@
   <div class="space-y-5 mt-4 overflow-y-auto max-h-[85vh] pr-1">
     <div>
       <h1 class="text-2xl font-black">Receipt Template</h1>
-      <p class="text-sm text-base-content/60">Header, signatory and footer printed on every official receipt.</p>
+      <p class="text-sm text-muted-foreground">Header, signatory and footer printed on every official receipt.</p>
     </div>
 
     <div v-if="message" role="alert" class="alert text-sm" :class="messageType === 'error' ? 'alert-error' : 'alert-success'">

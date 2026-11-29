@@ -11,3 +11,6 @@ out
 
 # Local DB backups created by scripts/reset-passwords.js
 *.bak-*
+
+# Claude Code agent skills (not part of this project)
+.agents/

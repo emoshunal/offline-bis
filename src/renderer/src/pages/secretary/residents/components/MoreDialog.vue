@@ -1,12 +1,12 @@
 <template>
   <dialog ref="moreDialogRef" class="modal">
-    <div class="modal-box max-w-lg p-0 overflow-hidden rounded-[2rem] border border-gray-100 shadow-2xl">
-      <div class="p-8 bg-gray-50/50 border-b border-gray-100">
+    <div class="modal-box max-w-lg p-0 overflow-hidden rounded-[2rem] border border-hair shadow-2xl">
+      <div class="p-8 bg-muted/50 border-b border-hair">
         <div class="flex flex-col">
-          <h3 class="text-2xl font-black text-gray-900 uppercase tracking-tight">
+          <h3 class="text-2xl font-black text-foreground uppercase tracking-tight">
             Document <span class="text-primary">Issuance</span>
           </h3>
-          <p class="text-[10px] font-black uppercase text-gray-400 tracking-[0.2em] mt-1">
+          <p class="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em] mt-1">
             Select the type of certification for {{ selectedRow?.resident_name }}
           </p>
         </div>
@@ -17,12 +17,12 @@
           v-for="doc in documentTypes" 
           :key="doc.name"
           @click="openPurposeModal(doc.name)"
-          class="group flex flex-col items-start p-4 rounded-2xl border border-gray-100 bg-white hover:border-primary/30 hover:bg-blue-50/30 transition-all text-left"
+          class="group flex flex-col items-start p-4 rounded-2xl border border-hair bg-white hover:border-primary-solid/40 hover:bg-subtle transition-all text-left"
         >
-          <div class="p-2 rounded-xl bg-gray-50 text-gray-400 group-hover:bg-primary group-hover:text-white transition-colors mb-3">
+          <div class="p-2 rounded-xl bg-muted text-muted-foreground group-hover:bg-primary-solid group-hover:text-white transition-colors mb-3">
             <component :is="doc.icon" class="w-5 h-5" />
           </div>
-          <span class="text-[11px] font-black uppercase tracking-wider text-gray-700 group-hover:text-primary">
+          <span class="text-[11px] font-black uppercase tracking-wider text-foreground group-hover:text-primary">
             {{ doc.name }}
           </span>
         </button>
@@ -30,21 +30,21 @@
 
       <div class="p-6 pt-0">
         <form method="dialog">
-          <button class="btn btn-ghost btn-block text-[10px] font-black uppercase tracking-widest text-gray-400">Cancel Request</button>
+          <button class="btn btn-ghost btn-block text-[10px] font-black uppercase tracking-widest text-muted-foreground">Cancel Request</button>
         </form>
       </div>
     </div>
   </dialog>
 
   <dialog v-if="showPurposeModal" open class="modal bg-gray-900/40 backdrop-blur-sm">
-    <div class="modal-box max-w-md p-0 overflow-hidden rounded-[2.5rem] border border-gray-100 shadow-2xl">
+    <div class="modal-box max-w-md p-0 overflow-hidden rounded-[2.5rem] border border-hair shadow-2xl">
       
-      <div class="p-8 bg-gray-50/50 border-b border-gray-100">
-        <span class="badge bg-primary text-white border-none text-[9px] font-black uppercase tracking-widest px-3 py-3 mb-3">
+      <div class="p-8 bg-muted/50 border-b border-hair">
+        <span class="badge bg-primary-solid text-white border-none text-[9px] font-black uppercase tracking-widest px-3 py-3 mb-3">
           {{ selectedDocument }}
         </span>
-        <h3 class="text-xl font-black text-gray-900 uppercase tracking-tight">Purpose of Request</h3>
-        <p class="text-[11px] font-bold text-gray-500 mt-1">Issuing for: <span class="text-gray-900">{{ selectedRow?.resident_name }}</span></p>
+        <h3 class="text-xl font-black text-foreground uppercase tracking-tight">Purpose of Request</h3>
+        <p class="text-[11px] font-bold text-muted-foreground mt-1">Issuing for: <span class="text-foreground">{{ selectedRow?.resident_name }}</span></p>
       </div>
 
       <div class="p-8">
@@ -63,11 +63,11 @@
         <form @submit.prevent="handleSaveCerts">
           <div class="form-control">
             <label class="label pt-0">
-              <span class="label-text text-[10px] font-black uppercase text-gray-400 tracking-widest pb-4">Reason for Issuance</span>
+              <span class="label-text text-[10px] font-black uppercase text-muted-foreground tracking-widest pb-4">Reason for Issuance</span>
             </label>
             <textarea 
               v-model="purpose" 
-              class="textarea textarea-bordered h-32 rounded-2xl bg-gray-50 border-none focus:ring-2 focus:ring-primary/20 text-sm font-medium w-full" 
+              class="textarea textarea-bordered h-32 rounded-2xl bg-muted border-none focus:ring-2 focus:ring-ring/20 text-sm font-medium w-full" 
               placeholder="e.g. For Employment, Travel requirements, etc." 
               required
             ></textarea>
@@ -76,12 +76,12 @@
           <div class="mt-8 flex flex-col gap-2">
             <button 
               :disabled="loading"
-              class="btn bg-primary hover:bg-blue-800 border-none text-white h-14 rounded-2xl shadow-xl shadow-blue-700/20"
+              class="btn bg-primary-solid hover:bg-primary-solid/90 border-none text-white h-14 rounded-2xl shadow-xl shadow-blue-700/20"
             >
               <span v-if="loading" class="loading loading-spinner"></span>
               <span v-else class="text-[11px] font-black uppercase tracking-[0.2em]">Confirm & Issue Document</span>
             </button>
-            <button type="button" class="btn btn-ghost text-[10px] font-black uppercase tracking-widest text-gray-400" @click="showPurposeModal = false">Go Back</button>
+            <button type="button" class="btn btn-ghost text-[10px] font-black uppercase tracking-widest text-muted-foreground" @click="showPurposeModal = false">Go Back</button>
           </div>
         </form>
       </div>

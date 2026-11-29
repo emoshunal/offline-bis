@@ -1,9 +1,9 @@
 <template>
   <dialog ref="printDialogRef" class="modal">
     <div class="modal-box max-w-sm">
-      <h3 style="font-family: satoshi-bold" class="text-xl text-gray-800">Blotter Documents</h3>
-      <p class="text-sm text-gray-500 mb-4">Select a document type to proceed:</p>
-      <hr class="border-gray-200 mb-4" />
+      <h3 style="font-family: satoshi-bold" class="text-xl text-foreground">Blotter Documents</h3>
+      <p class="text-sm text-muted-foreground mb-4">Select a document type to proceed:</p>
+      <hr class="border-hair mb-4" />
       <div v-if="error" class="alert alert-warning my-4 animate__animated animate__fadeIn">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -175,11 +175,11 @@
 
   <!-- <dialog v-if="showPurposeModal" open class="modal">
     <div class="modal-box max-w-md">
-      <h3 class="text-xl font-semibold text-gray-800 mb-2">Purpose of Request</h3>
-      <p class="text-sm text-gray-500 mb-4">
+      <h3 class="text-xl font-semibold text-foreground mb-2">Purpose of Request</h3>
+      <p class="text-sm text-muted-foreground mb-4">
         For <strong>{{ selectedRow?.resident_name }}</strong> — {{ selectedDocument }}
       </p>
-      <hr class="border-gray-200 my-4" />
+      <hr class="border-hair my-4" />
       <p
         v-if="selectedRow && selectedRow.tags !== null"
         class="text-xs mb-2"

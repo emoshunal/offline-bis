@@ -4,7 +4,7 @@
       <div>
         <p class="text-[10px] font-black uppercase tracking-[0.25em] text-secondary">Animal Tracking</p>
         <h1 class="text-3xl font-black tracking-tight">Pet &amp; Animal Registry</h1>
-        <p class="text-sm text-base-content/60">Registered animals, owners and anti-rabies vaccination status.</p>
+        <p class="text-sm text-muted-foreground">Registered animals, owners and anti-rabies vaccination status.</p>
       </div>
       <div class="flex gap-2">
         <button class="btn btn-ghost btn-sm" :disabled="!filtered.length" @click="exportCsv">Export CSV</button>
@@ -25,9 +25,9 @@
         @click="s.apply && s.apply()"
       >
         <div class="absolute inset-x-0 top-0 h-1" :class="s.bar"></div>
-        <p class="text-[10px] font-black uppercase tracking-widest text-base-content/50">{{ s.label }}</p>
+        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{{ s.label }}</p>
         <p class="text-3xl font-black mt-1" :class="s.tone">{{ s.value }}</p>
-        <p class="text-xs text-base-content/50 mt-1">{{ s.note }}</p>
+        <p class="text-xs text-muted-foreground mt-1">{{ s.note }}</p>
       </button>
     </div>
 
@@ -54,13 +54,13 @@
         <option v-for="s in PET_STATUSES" :key="s">{{ s }}</option>
       </select>
       <button class="btn btn-sm btn-ghost" @click="resetFilters">Reset</button>
-      <span class="ml-auto text-xs text-base-content/50">{{ filtered.length }} of {{ pets.length }}</span>
+      <span class="ml-auto text-xs text-muted-foreground">{{ filtered.length }} of {{ pets.length }}</span>
     </div>
 
     <!-- List -->
     <div class="bg-base-100 border border-base-300 rounded-2xl shadow-sm overflow-x-auto">
       <table class="table">
-        <thead class="bg-base-200/60">
+        <thead class="bg-muted/60">
           <tr>
             <th>Animal</th>
             <th>Registration No.</th>
@@ -83,18 +83,18 @@
                 </div>
                 <div>
                   <p class="font-black">{{ p.name }}</p>
-                  <p class="text-xs text-base-content/60">{{ p.species }}{{ p.breed ? ' · ' + p.breed : '' }} · {{ ageFrom(p.birth_date) }}</p>
+                  <p class="text-xs text-muted-foreground">{{ p.species }}{{ p.breed ? ' · ' + p.breed : '' }} · {{ ageFrom(p.birth_date) }}</p>
                 </div>
               </div>
             </td>
             <td class="font-mono text-xs">{{ p.registration_no }}</td>
             <td>
               <p class="font-semibold">{{ p.owner_name }}</p>
-              <p class="text-xs text-base-content/50">{{ p.owner_contact || '' }}</p>
+              <p class="text-xs text-muted-foreground">{{ p.owner_contact || '' }}</p>
             </td>
             <td>
               <span class="badge badge-sm" :class="VAX_BADGE[p.vaccination_status]">{{ p.vaccination_status }}</span>
-              <p v-if="p.rabies_next_due" class="text-[11px] text-base-content/50 mt-0.5">Next: {{ formatDate(p.rabies_next_due) }}</p>
+              <p v-if="p.rabies_next_due" class="text-[11px] text-muted-foreground mt-0.5">Next: {{ formatDate(p.rabies_next_due) }}</p>
             </td>
             <td><span class="badge badge-sm" :class="p.status === 'Active' ? 'badge-ghost' : 'badge-warning'">{{ p.status }}</span></td>
             <td class="text-right whitespace-nowrap" @click.stop>
@@ -104,7 +104,7 @@
             </td>
           </tr>
           <tr v-if="!loading && !filtered.length">
-            <td colspan="6" class="text-center py-12 text-base-content/50">
+            <td colspan="6" class="text-center py-12 text-muted-foreground">
               <template v-if="pets.length">No animals match your filters.</template>
               <template v-else>
                 No animals registered yet.

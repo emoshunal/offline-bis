@@ -4,7 +4,7 @@
       <div>
         <p class="text-[10px] font-black uppercase tracking-[0.25em] text-secondary">Transparency</p>
         <h1 class="text-3xl font-black tracking-tight">Full Disclosure Policy Board</h1>
-        <p class="text-sm text-base-content/60">
+        <p class="text-sm text-muted-foreground">
           Mandatory barangay financial and procurement documents (DILG / COA transparency).
         </p>
       </div>
@@ -15,7 +15,7 @@
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div v-for="s in stats" :key="s.label" class="bg-base-100 border border-base-300 rounded-2xl p-4">
-        <p class="text-[10px] font-black uppercase tracking-widest text-base-content/50">{{ s.label }}</p>
+        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{{ s.label }}</p>
         <p class="text-2xl font-black mt-1" :class="s.tone">{{ s.value }}</p>
       </div>
     </div>
@@ -30,17 +30,17 @@
         <option>Posted</option>
         <option>Pending</option>
       </select>
-      <span class="ml-auto text-xs text-base-content/50">{{ filtered.length }} document(s)</span>
+      <span class="ml-auto text-xs text-muted-foreground">{{ filtered.length }} document(s)</span>
     </div>
 
     <div class="bg-base-100 border border-base-300 rounded-2xl shadow-sm overflow-x-auto">
       <table class="table table-zebra table-sm">
-        <thead class="bg-base-200/60">
+        <thead class="bg-muted/60">
           <tr><th>Document</th><th>Category</th><th>Period</th><th>Status</th><th>Date Posted</th><th class="text-right">Actions</th></tr>
         </thead>
         <tbody>
           <tr v-for="d in filtered" :key="d.document_id">
-            <td class="font-semibold">{{ d.title }}<p v-if="d.remarks" class="text-[11px] text-base-content/50">{{ d.remarks }}</p></td>
+            <td class="font-semibold">{{ d.title }}<p v-if="d.remarks" class="text-[11px] text-muted-foreground">{{ d.remarks }}</p></td>
             <td><span class="badge badge-sm" :class="CAT_BADGE[d.category] || 'badge-ghost'">{{ d.category }}</span></td>
             <td>{{ d.period || '—' }}</td>
             <td><span class="badge badge-sm" :class="d.status === 'Posted' ? 'badge-success' : 'badge-warning'">{{ d.status }}</span></td>
@@ -52,7 +52,7 @@
             </td>
           </tr>
           <tr v-if="!filtered.length">
-            <td colspan="6" class="text-center py-10 text-base-content/50">No documents match your filters.</td>
+            <td colspan="6" class="text-center py-10 text-muted-foreground">No documents match your filters.</td>
           </tr>
         </tbody>
       </table>

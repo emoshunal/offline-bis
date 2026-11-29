@@ -1,13 +1,13 @@
 <template>
   <dialog ref="agreementRef" class="modal">
     <div class="modal-box max-w-md">
-      <h3 class="text-xl font-semibold text-gray-800">Agreed Terms</h3>
+      <h3 class="text-xl font-semibold text-foreground">Agreed Terms</h3>
 
-      <p class="text-sm text-gray-600 mt-1">
+      <p class="text-sm text-muted-foreground mt-1">
         Please list all the terms agreed upon by both parties.
       </p>
 
-      <hr class="border-gray-200 my-4" />
+      <hr class="border-hair my-4" />
 
       <form method="dialog" @submit.prevent>
         <!-- Dynamic Terms -->
@@ -28,8 +28,8 @@
           </div>
         </div>
 
-        <button class="btn btn-sm btn-outline text-gray-600 rounded-xl w-full mt-4" type="button" @click="addTerm">
-          <svg class="w-4 h-4 text-gray-600 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+        <button class="btn btn-sm btn-outline text-muted-foreground rounded-xl w-full mt-4" type="button" @click="addTerm">
+          <svg class="w-4 h-4 text-muted-foreground dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
             width="24" height="24" fill="none" viewBox="0 0 24 24">
             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M5 12h14m-7 7V5" />

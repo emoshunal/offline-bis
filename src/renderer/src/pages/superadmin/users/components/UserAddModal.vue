@@ -19,7 +19,7 @@
                         <label for="" class="label">
                             <span class="label-text">Password</span></label>
                         <input type="text" v-model="password" placeholder="Enter password" class="input input-bordered">
-                        <label class="label-text-alt text-gray-400">
+                        <label class="label-text-alt text-muted-foreground">
                             Leave it blank for the default password (barangay)
                         </label>
                     </div>

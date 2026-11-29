@@ -7,7 +7,7 @@
                     <div class="flex items-center justify-between mb-2">
                         <div>
                             <h1 class="text-xl font-black">Unit Management</h1>
-                            <p class="text-sm text-base-content/60">Barangay units and offices.</p>
+                            <p class="text-sm text-muted-foreground">Barangay units and offices.</p>
                         </div>
                         <IconButton icon="plus" @click="openAddModal"/>
                     </div>

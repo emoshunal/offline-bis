@@ -1,32 +1,37 @@
 <template>
   <div class="py-6 space-y-8">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-rise">
       <div>
-        <h1 class="text-3xl font-black text-slate-800 tracking-tight">Barangay Overview</h1>
-        <p class="text-slate-500 font-medium text-sm">
+        <h1 class="text-3xl font-black text-foreground tracking-tight">Barangay Overview</h1>
+        <p class="text-muted-foreground font-medium text-sm">
           <template v-if="version">System version {{ version }} · </template>
           <template v-if="updatedAt">Updated {{ updatedAt }}</template>
           <template v-else>Loading data…</template>
         </p>
       </div>
       <div class="flex gap-2">
-        <button class="btn btn-ghost btn-sm border-slate-200" :disabled="loading" @click="loadSummary">
-          <span v-if="loading" class="loading loading-spinner loading-xs"></span>
-          Refresh
-        </button>
-        <button class="btn btn-ghost btn-sm border-slate-200" :disabled="!summary" @click="exportCsv">Export CSV</button>
-        <RouterLink to="/generate-report" class="btn btn-primary btn-sm shadow-md">Generate Report</RouterLink>
+        <Button variant="outline" size="sm" :loading="loading" @click="loadSummary">
+          <RefreshCw v-if="!loading" class="size-4" /> Refresh
+        </Button>
+        <Button variant="outline" size="sm" :disabled="!summary" @click="exportCsv">
+          <Download class="size-4" /> Export CSV
+        </Button>
+        <Button size="sm" @click="$router.push('/generate-report')">
+          <FileText class="size-4" /> Generate Report
+        </Button>
       </div>
     </div>
 
-    <div v-if="error" role="alert" class="alert alert-error alert-soft">
+    <div v-if="error" role="alert" class="flex items-center justify-between gap-3 rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive animate-rise">
       <span>Could not load dashboard data: {{ error }}</span>
-      <button class="btn btn-sm" @click="loadSummary">Try again</button>
+      <Button variant="destructive" size="sm" @click="loadSummary">Try again</Button>
     </div>
 
     <CardStatsView />
 
-    <div class="divider uppercase text-[10px] font-bold tracking-widest text-slate-400">Demographics &amp; Analytics</div>
+    <div class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70">
+      <span class="h-px flex-1 bg-hair"></span>Demographics &amp; Analytics<span class="h-px flex-1 bg-hair"></span>
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
       <div class="md:col-span-8">
@@ -56,6 +61,8 @@
 <script setup>
 import { computed, onMounted } from 'vue'
 import { saveAs } from 'file-saver'
+import { RefreshCw, Download, FileText } from 'lucide-vue-next'
+import { Button } from '../../components/ui'
 import { useDashboard } from '../../composables/useDashboard'
 import CardStatsView from './dashboard/CardStatsView.vue'
 import RecentActivityTable from './dashboard/RecentActivityTable.vue'

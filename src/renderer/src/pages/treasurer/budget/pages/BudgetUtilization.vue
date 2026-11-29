@@ -3,7 +3,7 @@
     <div class="flex flex-wrap justify-between items-end gap-3">
       <div>
         <h1 class="text-2xl font-black">Budget Utilization</h1>
-        <p class="text-sm text-base-content/60">
+        <p class="text-sm text-muted-foreground">
           Spending (Approved and Paid vouchers) against each appropriation.
         </p>
       </div>
@@ -16,28 +16,28 @@
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-base-100 border border-base-300 rounded-2xl p-4">
-        <p class="text-[10px] font-black uppercase tracking-widest text-base-content/50">Annual Budget</p>
+        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Annual Budget</p>
         <p class="text-xl font-black text-primary">{{ budget ? peso(budget.amount) : 'Not set' }}</p>
-        <p class="text-[11px] text-base-content/50">{{ budget?.status || '' }}</p>
+        <p class="text-[11px] text-muted-foreground">{{ budget?.status || '' }}</p>
       </div>
       <div class="bg-base-100 border border-base-300 rounded-2xl p-4">
-        <p class="text-[10px] font-black uppercase tracking-widest text-base-content/50">Appropriated</p>
+        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Appropriated</p>
         <p class="text-xl font-black">{{ peso(totals.allocated) }}</p>
       </div>
       <div class="bg-base-100 border border-base-300 rounded-2xl p-4">
-        <p class="text-[10px] font-black uppercase tracking-widest text-base-content/50">Used</p>
+        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Used</p>
         <p class="text-xl font-black text-error">{{ peso(totals.used) }}</p>
-        <p class="text-[11px] text-base-content/50">{{ pct(totals.used, totals.allocated) }} of appropriations</p>
+        <p class="text-[11px] text-muted-foreground">{{ pct(totals.used, totals.allocated) }} of appropriations</p>
       </div>
       <div class="bg-base-100 border border-base-300 rounded-2xl p-4">
-        <p class="text-[10px] font-black uppercase tracking-widest text-base-content/50">Not charged to an appropriation</p>
+        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Not charged to an appropriation</p>
         <p class="text-xl font-black text-warning">{{ peso(unassigned) }}</p>
       </div>
     </div>
 
     <div class="bg-base-100 border border-base-300 rounded-2xl shadow-sm overflow-x-auto">
       <table class="table table-sm">
-        <thead class="bg-base-200/60">
+        <thead class="bg-muted/60">
           <tr>
             <th>Office / Program</th>
             <th>Purpose</th>
@@ -64,7 +64,7 @@
             </td>
           </tr>
           <tr v-if="!rowsForYear.length">
-            <td colspan="6" class="text-center py-10 text-base-content/50">
+            <td colspan="6" class="text-center py-10 text-muted-foreground">
               No appropriations for {{ year }}. Add them under Budget → Appropriations.
             </td>
           </tr>

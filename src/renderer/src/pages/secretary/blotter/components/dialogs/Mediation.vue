@@ -1,9 +1,9 @@
 <template>
     <dialog ref="mediationRef" class="modal">
         <div class="modal-box max-w-sm">
-            <h3 style="font-family: satoshi-bold" class="text-xl text-gray-800">Mediation</h3>
-            <p class="text-sm text-gray-500 mb-4">Select a document type to proceed:</p>
-            <hr class="border-gray-200 mb-4">
+            <h3 style="font-family: satoshi-bold" class="text-xl text-foreground">Mediation</h3>
+            <p class="text-sm text-muted-foreground mb-4">Select a document type to proceed:</p>
+            <hr class="border-hair mb-4">
             <div class="flex flex-col  gap-2 items-start">
                 <button style="font-family: satoshi" class="btn btn-ghost btn-block justify-start text-left pl-4"
                     @click="printSummons({ purpose: 'Mediation Proceedings', sequence: 'Mediation Summons' })">

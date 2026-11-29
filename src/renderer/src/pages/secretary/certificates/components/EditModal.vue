@@ -1,26 +1,26 @@
 <template>
   <dialog ref="dialogRef" class="modal bg-gray-900/40 backdrop-blur-sm">
-    <div class="modal-box max-w-lg p-0 overflow-hidden rounded-[2.5rem] border border-gray-100 shadow-2xl">
+    <div class="modal-box max-w-lg p-0 overflow-hidden rounded-[2.5rem] border border-hair shadow-2xl">
       
-      <div class="p-8 bg-gray-50/50 border-b border-gray-100">
+      <div class="p-8 bg-muted/50 border-b border-hair">
         <div class="flex items-center gap-4 mb-4">
           <div class="h-12 w-12 rounded-2xl bg-primary flex items-center justify-center text-white shadow-lg shadow-blue-700/20">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
           </div>
           <div>
-            <h3 class="text-xl font-black text-gray-900 uppercase tracking-tight">Modify <span class="text-primary">Purpose</span></h3>
-            <p class="text-[10px] font-black uppercase text-gray-400 tracking-[0.2em]">Record Amendment Protocol</p>
+            <h3 class="text-xl font-black text-foreground uppercase tracking-tight">Modify <span class="text-primary">Purpose</span></h3>
+            <p class="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">Record Amendment Protocol</p>
           </div>
         </div>
 
-        <div class="flex items-center justify-between bg-white p-4 rounded-2xl border border-gray-100">
+        <div class="flex items-center justify-between bg-white p-4 rounded-2xl border border-hair">
           <div class="flex flex-col">
-            <span class="text-[9px] font-black uppercase text-gray-400 tracking-widest">Resident</span>
-            <span class="text-xs font-black text-gray-800 uppercase">{{ selectedRow?.resident_name }}</span>
+            <span class="text-[9px] font-black uppercase text-muted-foreground tracking-widest">Resident</span>
+            <span class="text-xs font-black text-foreground uppercase">{{ selectedRow?.resident_name }}</span>
           </div>
-          <div class="h-8 w-[1px] bg-gray-100"></div>
+          <div class="h-8 w-[1px] bg-muted"></div>
           <div class="flex flex-col text-right">
-            <span class="text-[9px] font-black uppercase text-gray-400 tracking-widest">Document</span>
+            <span class="text-[9px] font-black uppercase text-muted-foreground tracking-widest">Document</span>
             <span class="text-xs font-black text-primary uppercase">{{ selectedDocument }}</span>
           </div>
         </div>
@@ -30,13 +30,13 @@
         <form @submit.prevent="handleSaveCerts">
           <div class="form-control mb-2">
             <label class="label pt-0">
-              <span class="label-text text-[10px] font-black uppercase text-gray-400 tracking-[0.2em]">Official Purpose of Request</span>
+              <span class="label-text text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">Official Purpose of Request</span>
             </label>
             <div class="relative group">
               <textarea 
                 v-model="purpose" 
                 :class="[
-                  'textarea w-full h-32 rounded-2xl bg-gray-50 border-none focus:ring-4 text-sm font-medium transition-all resize-none p-5 pt-10',
+                  'textarea w-full h-32 rounded-2xl bg-muted border-none focus:ring-4 text-sm font-medium transition-all resize-none p-5 pt-10',
                   message ? 'ring-2 ring-rose-500/20 bg-rose-50/30' : 'focus:ring-primary/10'
                 ]"
                 placeholder="Enter the updated reason for issuance..."
@@ -69,7 +69,7 @@
             </button>
             <button 
               type="button" 
-              class="btn btn-ghost text-[10px] font-black uppercase tracking-widest text-gray-400" 
+              class="btn btn-ghost text-[10px] font-black uppercase tracking-widest text-muted-foreground" 
               @click="closeModal"
             >
               Discard Changes

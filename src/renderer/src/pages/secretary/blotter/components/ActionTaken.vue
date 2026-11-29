@@ -10,7 +10,7 @@
       <form method="dialog">
         <div class="flex flex-col gap-2 justify-center">
           <ActionTakenSelect v-model="actionTaken" />
-          <!-- <p class="mt-3 text-sm text-gray-600">Selected: {{ actionTaken }}</p> -->
+          <!-- <p class="mt-3 text-sm text-muted-foreground">Selected: {{ actionTaken }}</p> -->
           <!-- <input type="time" v-model="hearing_time" class="input  w-full" /> -->
         </div>
         <div class="modal-action">

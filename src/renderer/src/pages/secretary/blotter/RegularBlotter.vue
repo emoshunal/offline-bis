@@ -36,13 +36,7 @@
             </ul>
         </div>
         <div class="my-2 flex justify-between items-center">
-            <button class="btn btn-accent btn-circle" @click="openBlotterModal"><svg
-                    class="w-4 h-4 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M5 12h14m-7 7V5" />
-                </svg>
-            </button>
+            <Button size="sm" @click="openBlotterModal"><Plus class="size-4" /> New Blotter Case</Button>
      
         </div>
         <div class="overflow-y-auto max-h-[65vh] rounded-box border border-base-content/5 bg-base-100">
@@ -54,6 +48,8 @@
 </template>
 
 <script setup>
+import { Plus } from 'lucide-vue-next'
+import { Button } from '../../../components/ui'
 import AddBlotter from './components/AddBlotter.vue'
 import RegularBlotterTable from './components/RegularBlotterTable.vue';
 
