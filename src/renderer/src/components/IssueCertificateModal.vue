@@ -64,7 +64,7 @@ const handleSave = async () => {
       resident_id: props.selectedResident?.resident_id,
       certification_type: props.certType,
       purpose: purpose.value,
-      issued_by_user_id: currentUser.value.user_id,
+      issued_by_user_id: currentUser.value?.user_id,
     });
 
     emit("saved"); // notify parent

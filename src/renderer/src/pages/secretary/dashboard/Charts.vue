@@ -71,7 +71,7 @@ export default {
           datasets: [{
             label: "Cases",
             data: [5, 7, 3],
-            backgroundColor: ["#f59e0b","#10b981","#3b82f6"]
+            backgroundColor: ["#E0A800","#CE1126","#0038A8"]
           }]
         },
         options: { responsive: true, plugins: { legend: { display: false } } }

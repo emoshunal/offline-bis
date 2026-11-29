@@ -1,172 +1,203 @@
 <template>
-    <div class="flex flex-wrap justify-between items-end py-4 gap-3">
-
-        <div class="flex items-end gap-3">
-            <div class="flex flex-col">
-                <label class="text-xs text-gray-600 mb-1">From</label>
-                <input type="date" v-model="startDate"
-                    class="border border-gray-300 rounded-md px-2 py-1 text-sm focus:ring focus:ring-blue-300" />
-            </div>
-            <div class="flex flex-col">
-                <label class="text-xs text-gray-600 mb-1">To</label>
-                <input type="date" v-model="endDate"
-                    class="border border-gray-300 rounded-md px-2 py-1 text-sm focus:ring focus:ring-blue-300" />
-            </div>
-            <button @click="clearDateRange"
-                class="h-[32px] px-3 text-sm bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-md transition-all">
-                Clear
-            </button>
-        </div>
-
-
-        <div class="flex items-end">
-            <label
-                class="input flex items-center gap-2 border border-gray-300 rounded-md px-2 py-1 text-sm focus-within:ring focus-within:ring-blue-300">
-                <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none"
-                        stroke="currentColor">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <path d="m21 21-4.3-4.3"></path>
-                    </g>
-                </svg>
-                <input type="search" v-model="searchQuery" class="grow focus:outline-none" placeholder="Search table" />
-                <kbd class="kbd kbd-sm">⌘</kbd>
-                <kbd class="kbd kbd-sm">K</kbd>
-            </label>
-
-        </div>
+  <div class="flex flex-col lg:flex-row justify-between items-center p-6 gap-4 border-b border-gray-50 bg-white ">
+    <div class="flex items-center gap-2 bg-gray-50 p-1.5 border border-gray-100">
+      <div class="flex items-center px-3 gap-2">
+        <span class="text-[10px] font-black uppercase text-gray-400">From</span>
+        <input type="date" v-model="startDate" class="bg-transparent text-xs font-bold focus:outline-none" />
+      </div>
+      <div class="h-4 w-[1px] bg-gray-200"></div>
+      <div class="flex items-center px-3 gap-2">
+        <span class="text-[10px] font-black uppercase text-gray-400">To</span>
+        <input type="date" v-model="endDate" class="bg-transparent text-xs font-bold focus:outline-none" />
+      </div>
+      <button v-if="startDate || endDate" @click="clearDateRange" class="btn btn-ghost btn-xs font-black text-red-500 hover:bg-red-50 rounded-lg">
+        Clear
+      </button>
     </div>
 
+    <div class="relative w-full lg:w-72">
+      <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+        </svg>
+      </div>
+      <input type="search" v-model="searchQuery" placeholder="Search registry..." class="input input-bordered w-full pl-12 rounded-2xl bg-gray-50 border focus:ring-1 focus:ring-gray-600/20 text-sm font-medium" />
+    </div>
+  </div>
 
-    <vue-good-table max-height="60vh" :line-numbers="true" styleClass="vgt-table bordered striped condensed"
-        :columns="columns" :rows="filteredRows" :pagination-options="{
-            enabled: true,
-            perPage: 10,
-            rowsPerPageLabel: 'Records per page',
-            perPageDropdown: [10, 20, 50, 100, 200],
-            dropdownAllowAll: true,
-            infoFn: (params) =>
-                `Showing ${params.firstRecordOnPage} to ${params.lastRecordOnPage} of page ${params.currentPage}`,
-        }" class="rounded-lg">
-        <template #table-row="props">
-            <!-- Actions column -->
-            <template v-if="props.column.field === 'actions'">
-                <div class="dropdown dropdown-left dropdown-center ">
-                    <div tabindex="0" role="button" class="rounded-full hover:bg-gray-200 cursor-pointer">
-                        <svg class="w-6 h-6 text-gray-800 dark:text-white" xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
-                                d="M12 6h.01M12 12h.01M12 18h.01" />
-                        </svg>
-                    </div>
-                    <ul tabindex="0"
-                        class="dropdown-content menu bg-base-100 rounded-box z-[9999] w-40 p-2 shadow border-1 border-gray-200">
-                        <li><a>Edit</a></li>
-                        <hr class="my-1 border-gray-300" />
-                        <li><a>Delete</a></li>
-                        <li><a @click="gotoPrintPreview(props.row)">Preview</a></li>
-                    </ul>
-                </div>
-            </template>
+  <div class="p-2 bg-white rounded-b-2xl shadow-sm overflow-hidden">
+    <div class="overflow-x-auto max-h-[65vh] custom-scrollbar">
+      <table class="table table-zebra w-full border-separate border-spacing-0">
+        <thead class="sticky top-0 z-10 bg-white">
+          <tr v-for="headerGroup in table.getHeaderGroups()" :key="headerGroup.id">
+            <th v-for="header in headerGroup.headers" :key="header.id" 
+                class="bg-gray-50/50 py-5 px-6 text-[10px] font-black uppercase tracking-[0.15em] text-gray-600 border-b border-gray-100">
+              <div v-if="!header.isPlaceholder" 
+                   :class="header.column.getCanSort() ? 'cursor-pointer select-none flex items-center gap-2 hover:text-primary' : ''"
+                   @click="header.column.getToggleSortingHandler()?.($event)">
+                <flex-render :render="header.column.columnDef.header" :props="header.getContext()" />
+                <span v-if="header.column.getIsSorted() === 'asc'">↑</span>
+                <span v-else-if="header.column.getIsSorted() === 'desc'">↓</span>
+              </div>
+            </th>
+          </tr>
+        </thead>
 
-            <!-- Other columns -->
-            <template v-else>
-                <span v-html="props.column.formatter
-                    ? props.column.formatter(props.row[props.column.field], props.row)
-                    : props.row[props.column.field]
-                    "></span>
-            </template>
-        </template>
-    </vue-good-table>
+        <tbody class="divide-y divide-gray-50">
+          <tr v-for="row in table.getRowModel().rows" :key="row.id" class="group hover:bg-blue-50/30 transition-colors">
+            <td v-for="cell in row.getVisibleCells()" :key="cell.id" class="py-4 px-6">
+              <flex-render :render="cell.column.columnDef.cell" :props="cell.getContext()" />
+            </td>
+          </tr>
+          <tr v-if="table.getRowModel().rows.length === 0">
+            <td :colspan="columns.length" class="py-20 text-center opacity-30">
+              <p class="font-black uppercase tracking-widest text-xs">No matching records found</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flex items-center justify-between p-6 border-t border-gray-50 bg-gray-50/30">
+      <div class="flex items-center gap-6">
+        <span class="text-[10px] font-black uppercase text-gray-400 tracking-widest">
+          Showing {{ table.getRowModel().rows.length }} of {{ filteredData.length }} Records
+        </span>
+        <select class="select select-ghost select-xs font-black text-[10px] uppercase" 
+                :value="table.getState().pagination.pageSize"
+                @change="e => table.setPageSize(Number(e.target.value))">
+          <option v-for="size in [10, 20, 50, 100]" :key="size" :value="size">Show {{ size }}</option>
+        </select>
+      </div>
+      
+      <div class="join shadow-sm">
+        <button class="join-item btn btn-xs bg-white border-gray-200 font-black hover:bg-blue-600 hover:text-white" 
+                :disabled="!table.getCanPreviousPage()" @click="table.previousPage()">PREV</button>
+        <button class="join-item btn btn-xs bg-white border-gray-200 font-black">
+          {{ table.getState().pagination.pageIndex + 1 }} / {{ table.getPageCount() }}
+        </button>
+        <button class="join-item btn btn-xs bg-white border-gray-200 font-black hover:bg-blue-600 hover:text-white" 
+                :disabled="!table.getCanNextPage()" @click="table.nextPage()">NEXT</button>
+      </div>
+    </div>
+  </div>
+
+  <EditModal ref="modalRef" />
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch, nextTick } from "vue";
-import { VueGoodTable } from "vue-good-table-next";
-import { useCertifications } from "../../../../composables/useCertifications";
-import { useRouter } from 'vue-router';
+import { ref, computed, onMounted, h } from 'vue'
+import EditModal from './EditModal.vue'
+import { useRouter } from 'vue-router'
+import { useCertifications } from '../../../../composables/useCertifications'
 
-const { fetchCerts, certs } = useCertifications();
+// TanStack Imports
+import { 
+  useVueTable, getCoreRowModel, getPaginationRowModel, 
+  getSortedRowModel, getFilteredRowModel, FlexRender, createColumnHelper 
+} from '@tanstack/vue-table'
 
-const router = useRouter();
-const startDate = ref("");
-const endDate = ref("");
-const searchQuery = ref("");
+const { fetchCerts, certs } = useCertifications()
+const modalRef = ref(null)
+const router = useRouter()
 
+// Filter States
+const startDate = ref('')
+const endDate = ref('')
+const searchQuery = ref('')
+const sorting = ref([{ id: 'date_issued', desc: true }])
 
-// Table columns
+/** * 1. FILTERING LOGIC 
+ * We process the date filtering first to give TanStack a clean source.
+ */
+const filteredData = computed(() => {
+  return certs.value.filter((row) => {
+    if (!startDate.value && !endDate.value) return true
+    const rowDate = new Date(row.date_issued).toISOString().split('T')[0]
+    if (startDate.value && !endDate.value) return rowDate >= startDate.value
+    if (!startDate.value && endDate.value) return rowDate <= endDate.value
+    return rowDate >= startDate.value && rowDate <= endDate.value
+  })
+})
+
+/** * 2. COLUMN DEFINITIONS 
+ * h() is used to render custom DaisyUI components inside the cells.
+ */
+const columnHelper = createColumnHelper()
 const columns = [
- 
-    {
-        label: "Full Name",
-        field: "resident_name",
-        sortable: true,
-        filterOptions: { enabled: true, placeholder: "Search Name..." },
+  columnHelper.accessor('resident_name', {
+    header: 'Full Name',
+    cell: info => h('span', { class: 'capitalize font-black text-gray-900 text-xs' }, info.getValue())
+  }),
+  columnHelper.accessor('purpose', {
+    header: 'Purpose',
+    cell: info => h('span', { class: 'text-xs font-bold text-gray-700' }, info.getValue())
+  }),
+  columnHelper.accessor('date_issued', {
+    header: 'Date Issued',
+    cell: info => h('span', { class: 'text-xs font-mono font-bold' }, info.getValue())
+  }),
+  // ACTIONS COLUMN
+  columnHelper.display({
+    id: 'actions',
+    header: 'Actions',
+    cell: ({ row }) => h('div', { class: 'dropdown dropdown-left dropdown-end' }, [
+      h('div', { tabindex: 0, role: 'button', class: 'btn btn-ghost btn-circle btn-xs' }, [
+        h('svg', { class: 'w-5 h-5', fill: 'none', viewBox: '0 0 24 24', stroke: 'currentColor' }, [
+          h('path', { 'stroke-linecap': 'round', 'stroke-width': '2', d: 'M5 12h.01M12 12h.01M19 12h.01' })
+        ])
+      ]),
+      h('ul', { tabindex: 0, class: 'dropdown-content menu bg-base-100 rounded-box z-[50] w-40 p-2 shadow-2xl border border-gray-100' }, [
+        h('li', {}, h('a', { onClick: () => modalRef.value.open(row.original, 'Barangay Clearance'), class: 'font-bold' }, 'Edit Record')),
+        h('div', { class: 'divider my-0' }),
+        h('li', {}, h('a', { onClick: () => gotoPrintPreview(row.original), class: 'text-blue-600 font-bold' }, 'Print Preview'))
+      ])
+    ])
+  })
+]
 
-    },
-  
-    {
-        label: "Purpose",
-        field: "purpose",
-        sortable: true,
-        filterOptions: { enabled: true, placeholder: "Search Purpose..." },
-    },
-    { label: "Date Issued", field: "date_issued", sortable: true },
-    { label: "Actions", field: "actions" },
-];
+/** * 3. TABLE INSTANCE 
+ */
+const table = useVueTable({
+  get data() { return filteredData.value },
+  columns,
+  state: {
+    get sorting() { return sorting.value },
+    get globalFilter() { return searchQuery.value }
+  },
+  onSortingChange: updater => {
+    sorting.value = typeof updater === 'function' ? updater(sorting.value) : updater
+  },
+  getCoreRowModel: getCoreRowModel(),
+  getSortedRowModel: getSortedRowModel(),
+  getFilteredRowModel: getFilteredRowModel(), // Handles the global search
+  getPaginationRowModel: getPaginationRowModel(),
+  globalFilterFn: 'includesString', // Simple efficient text search
+})
 
-
-const filteredRows = computed(() => {
-    return certs.value
-        .filter((row) => {
-            // Filter by date range
-            if (!startDate.value && !endDate.value) return true;
-            const rowDate = new Date(row.date_issued).toISOString().split("T")[0];
-            if (startDate.value && !endDate.value) return rowDate >= startDate.value;
-            if (!startDate.value && endDate.value) return rowDate <= endDate.value;
-            return rowDate >= startDate.value && rowDate <= endDate.value;
-        })
-        .filter((row) => {
-
-            if (!searchQuery.value) return true;
-            const query = searchQuery.value.toLowerCase();
-            return Object.values(row).some((val) =>
-                String(val).toLowerCase().includes(query)
-            );
-        })
-        .map((row, index) => ({
-            ...row,
-            index: index + 1,
-        }));
-});
-const clearDateRange = () => {
-    startDate.value = "";
-    endDate.value = "";
-};
-
-
+const clearDateRange = () => { startDate.value = ''; endDate.value = '' }
 
 onMounted(async () => {
-    await fetchCerts("Barangay Clearance");
-});
+  await fetchCerts('Barangay Clearance')
+})
 
-function gotoPrintPreview(row){
-    if(row){
-        const data = {
-            ...row
-        }
-
-        router.push({
-        path: "/certificate-preview-print",
-        query: { data: encodeURIComponent(JSON.stringify(data)) },
-      });
-    }
+function gotoPrintPreview(row) {
+  router.push({
+    path: '/certificate-preview-print',
+    query: { data: encodeURIComponent(JSON.stringify(row)) }
+  })
 }
-
 </script>
-<style scoped>
-table{
-    overflow-y: visible !important;
-}
-</style>
 
+<style scoped>
+.font-black { font-weight: 900 !important; }
+
+/* Desktop custom scrollbar for Electron */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
+
+/* Sticky header shadow fix */
+thead th { box-shadow: inset 0 -1px 0 #f3f4f6; }
+</style>

@@ -2,7 +2,14 @@ import { ref } from "vue";
 import { useRouter } from "vue-router";
 
 const users = ref([])
-const currentUser = ref(null);
+function readStoredUser() {
+    try {
+        return JSON.parse(localStorage.getItem("user")) || null;
+    } catch {
+        return null;
+    }
+}
+const currentUser = ref(readStoredUser());
 const loginError = ref("");
 
 export function useUsers() {
@@ -59,7 +66,17 @@ export function useUsers() {
             throw new Error(response.error || "Failed to delete user");
         }
     }
+    const toggleUserStatus = async (user_id) => {
+        const response = await window.api.toggleUserStatus(user_id);
+        if (response.success) {
+            await fetchUsers();
+        } else {
+            throw new Error(response.error || "Failed to change user status");
+        }
+    }
+
     const logout = () => {
+        currentUser.value = null;
         localStorage.removeItem("user");
         router.push("/login");
     };
@@ -73,6 +90,7 @@ export function useUsers() {
         saveUser,
         updateUser,
         deleteUser,
+        toggleUserStatus,
         logout,
         loadStoredUser
     }

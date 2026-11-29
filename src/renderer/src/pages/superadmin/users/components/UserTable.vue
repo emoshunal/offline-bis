@@ -1,8 +1,8 @@
 <template>
 
     <div class="flex gap-2 mb-2">
-        <button class="btn btn-sm btn-accent" @click="exportCSV">Export CSV</button>
-        <button class="btn btn-sm btn-accent" @click="exportExcel">Export Excel</button>
+        <button class="btn btn-sm btn-outline btn-primary" @click="exportCSV">Export CSV</button>
+        <button class="btn btn-sm btn-outline btn-primary" @click="exportExcel">Export Excel</button>
     </div>
 
     <vue-good-table styleClass="vgt-table bordered" :columns="columns" :rows="users" :fixed-header="true"
@@ -35,6 +35,14 @@ const columns = [
     {
         label: 'ID',
         field: 'user_id',
+        sortable: true,
+        filterOptions: {
+            enabled: true,
+        }
+    },
+    {
+        label: 'Username',
+        field: 'username',
         sortable: true,
         filterOptions: {
             enabled: true,

@@ -3,15 +3,15 @@
     <div class="max-w-4xl mx-auto">
       <div class="flex items-center justify-center mb-6 print-hide">
         <div class="flex gap-2">
-          <button @click="exportArea" class="btn btn-accent">Export PDF</button>
-          <button @click="printPreview" class="btn btn-ghost">Print</button>
+          <button @click="exportPdf" class="btn btn-accent">Export PDF</button>
+          <button @click="generatePdf('certificate-area')" class="btn btn-ghost">Print</button>
         </div>
       </div>
 
       <!-- <div class="card bg-white shadow-md w-[800px] p-6" id="certificate-area"> -->
       <div
         id="certificate-area"
-        class="relative bg-white shadow-lg mx-auto p-12 w-[794px] min-h-[1123px] overflow-hidden"
+        class="relative bg-white  mx-auto p-12 w-[794px] min-h-[1123px] overflow-hidden"
       >
         <!-- Watermark -->
         <div
@@ -235,7 +235,7 @@
           <!-- Left Section -->
           <div class="w-1/2">
             <p class="text-sm tracking-wide mb-8">Certified by:</p>
-            <p class="font-semibold underline decoration-gray-400">Hon. {{ punongBarangay }}</p>
+            <p class="font-semibold uppercase underline decoration-gray-400">Hon. {{ punongBarangay }}</p>
             <p class="text-sm uppercase tracking-wide">Punong Barangay</p>
           </div>
 
@@ -269,18 +269,19 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
-import html2canvas from 'html2canvas-pro'
-import jsPDF from 'jspdf'
+import { usePdfExport } from '../composables/usePdf'
+import { usePrintPdf } from '../composables/usePrint'
 import LoadingIcon from '../components/Shared/LoadingIcon.vue'
 
+const { generatePdf } = usePrintPdf()
+const { downloadPdf, busy } = usePdfExport()
 const route = useRoute()
 const rawData = route.query.data ? decodeURIComponent(route.query.data) : null
 const parseData = rawData ? JSON.parse(rawData) : {}
-const busy = ref(false)
-const barangay = ref('Rabon')
-const municipality = ref('San Fabian')
-const province = ref('Pangasinan')
-const punongBarangay = ref('Ronaldo Caguya')
+const barangay = window.env.barangayName
+const municipality = window.env.barangayMunicipality
+const province = window.env.barangayProvince
+const punongBarangay = window.env.barangayChairman
 
 console.log('Received certificate data:', parseData)
 const resident = ref({
@@ -308,138 +309,30 @@ const resident = ref({
   certification_type: parseData.certification_type
 })
 
+function formatOrdinal(n) {
+  const s = ["th", "st", "nd", "rd"]
+  const v = n % 100
+  return n + (s[(v-20) %10]|| s[v] || s[0])
+}
+
 const issuedAtInput = ref(new Date().toISOString().slice(0, 10))
 
 const issuedAt = computed(() => new Date(issuedAtInput.value))
-const day = computed(() => issuedAt.value.getDate())
+const day = computed(() => formatOrdinal(issuedAt.value.getDate()))
 const monthYear = computed(() => {
   const opts = { month: 'long', year: 'numeric' }
   return issuedAt.value.toLocaleDateString(undefined, opts)
 })
 const formattedDate = computed(() => issuedAt.value.toLocaleDateString())
 
-function printPreview() {
-  window.print()
+const exportPdf = () => {
+  downloadPdf(
+    'certificate-area',
+    `${resident.value.certification_type.replace(/\s+/g, '_').toLowerCase()}_${new Date().toISOString().slice(0, 10)}.pdf`
+  )
 }
 
-async function exportArea() {
-  try {
-    busy.value = true
 
-    const el = document.getElementById('certificate-area')
-    if (!el) return alert('Printable area not found')
-
-    // Wait for images/logos to render
-    await new Promise((r) => setTimeout(r, 200))
-
-    // Render element to canvas
-    const canvas = await html2canvas(el, {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: '#ffffff'
-    })
-
-    const imgData = canvas.toDataURL('image/png')
-    const pdf = new jsPDF('portrait', 'mm', 'a4')
-
-    const pageWidth = pdf.internal.pageSize.getWidth()
-    const pageHeight = pdf.internal.pageSize.getHeight()
-    const margin = 10
-
-    // Compute image size to fit A4 width
-    const imgWidth = pageWidth - margin * 2
-    const imgHeight = (canvas.height * imgWidth) / canvas.width
-
-    let heightLeft = imgHeight
-    let position = margin
-
-    // Add the first page
-    pdf.addImage(imgData, 'PNG', margin, position, imgWidth, imgHeight)
-    heightLeft -= pageHeight - margin * 2
-
-    // Add remaining pages if content is taller than one page
-    while (heightLeft > 0) {
-      position = heightLeft - imgHeight + margin
-      pdf.addPage()
-      pdf.addImage(imgData, 'PNG', margin, position, imgWidth, imgHeight)
-      heightLeft -= pageHeight - margin * 2
-    }
-
-    pdf.save('certificate.pdf')
-  } catch (error) {
-    console.error('PDF export failed:', error)
-    alert('Error generating PDF.')
-  } finally {
-    busy.value = false
-  }
-}
 </script>
 
-<style scoped>
-/* @media print {
-    body {
-        -webkit-print-color-adjust: exact;
-    }
 
-    .card {
-        box-shadow: none;
-    }
-}
-
-@media print {
-    #certificate-area {
-        page-break-inside: avoid;
-    }
-
-    body {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-    }
-} */
-
-@media print {
-  /* Hide everything except certificate */
-  body * {
-    display: none !important; /* completely remove other elements from print */
-    margin: 0;
-    padding: 0;
-    box-shadow: none !important;
-  }
-  .print-hide {
-    display: none !important;
-  }
-  /* Show only certificate */
-  #certificate-area {
-    display: block !important;
-    position: relative;
-    width: 210mm; /* A4 width */
-    height: 297mm; /* A4 height */
-    margin: 0 auto;
-    padding: 0;
-    box-sizing: border-box;
-    transform: scale(1);
-    transform-origin: top center;
-
-    /* Reset all shadows */
-    box-shadow: none !important;
-
-    /* Preserve background colors/images */
-    -webkit-print-color-adjust: exact;
-    background: white !important;
-  }
-
-  /* Remove shadows from child elements */
-  #certificate-area * {
-    box-shadow: none !important;
-  }
-
-  html,
-  body {
-    width: 210mm;
-    height: 297mm;
-    margin: 0;
-    padding: 0;
-    background: white;
-  }
-}
-</style>

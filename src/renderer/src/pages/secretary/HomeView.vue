@@ -1,55 +1,121 @@
 <template>
-    <div class="dashboard-scroll space-y-6 mt-4 overflow-y-auto max-h-[85vh]">
-        <h1 class="text-3xl font-bold">Dashboard</h1>
-        <CardStatsView />
-        <!-- <Charts /> -->
-        <h1 class="text-xl font-semibold">Population Demographics</h1>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 mb-6">
-            <GenderDistribution />
-            <PieAgeDistribution />
-            <BarGraphSitio />
-            <BarHouseHoldStatus />
-            <ChartIncome />
-            <ChartSocioEconomic />
-        </div>
-        <RecentActivityTable />
+  <div class="py-6 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-black text-slate-800 tracking-tight">Barangay Overview</h1>
+        <p class="text-slate-500 font-medium text-sm">
+          <template v-if="version">System version {{ version }} · </template>
+          <template v-if="updatedAt">Updated {{ updatedAt }}</template>
+          <template v-else>Loading data…</template>
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <button class="btn btn-ghost btn-sm border-slate-200" :disabled="loading" @click="loadSummary">
+          <span v-if="loading" class="loading loading-spinner loading-xs"></span>
+          Refresh
+        </button>
+        <button class="btn btn-ghost btn-sm border-slate-200" :disabled="!summary" @click="exportCsv">Export CSV</button>
+        <RouterLink to="/generate-report" class="btn btn-primary btn-sm shadow-md">Generate Report</RouterLink>
+      </div>
     </div>
+
+    <div v-if="error" role="alert" class="alert alert-error alert-soft">
+      <span>Could not load dashboard data: {{ error }}</span>
+      <button class="btn btn-sm" @click="loadSummary">Try again</button>
+    </div>
+
+    <CardStatsView />
+
+    <div class="divider uppercase text-[10px] font-bold tracking-widest text-slate-400">Demographics &amp; Analytics</div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div class="md:col-span-8">
+        <BarHouseHoldStatus />
+      </div>
+      <div class="md:col-span-4">
+        <GenderDistribution />
+      </div>
+      <div class="md:col-span-4">
+        <PieAgeDistribution />
+      </div>
+      <div class="md:col-span-8">
+        <BarGraphSitio />
+      </div>
+      <div class="md:col-span-6">
+        <ChartIncome />
+      </div>
+      <div class="md:col-span-6">
+        <ChartSocioEconomic />
+      </div>
+    </div>
+
+    <RecentActivityTable />
+  </div>
 </template>
+
 <script setup>
-import CardStatsView from './dashboard/CardStatsView.vue';
-import Charts from './dashboard/Charts.vue';
-import QuickActionBar from './dashboard/QuickActionBar.vue';
-import RecentActivityTable from './dashboard/RecentActivityTable.vue';
-import BarGraphSitio from './dashboard/BarGraphSitio.vue';
-import GenderDistribution from './dashboard/GenderDistribution.vue';
-import CasesByType from './dashboard/CasesByType.vue';
-import PieAgeDistribution from './dashboard/PieAgeDistribution.vue';
-import BarHouseHoldStatus from './dashboard/BarHouseHoldStatus.vue';
-import ChartIncome from './dashboard/ChartIncome.vue';
-import ChartSocioEconomic from './dashboard/ChartSocioEconomic.vue';
+import { computed, onMounted } from 'vue'
+import { saveAs } from 'file-saver'
+import { useDashboard } from '../../composables/useDashboard'
+import CardStatsView from './dashboard/CardStatsView.vue'
+import RecentActivityTable from './dashboard/RecentActivityTable.vue'
+import BarGraphSitio from './dashboard/BarGraphSitio.vue'
+import GenderDistribution from './dashboard/GenderDistribution.vue'
+import PieAgeDistribution from './dashboard/PieAgeDistribution.vue'
+import BarHouseHoldStatus from './dashboard/BarHouseHoldStatus.vue'
+import ChartIncome from './dashboard/ChartIncome.vue'
+import ChartSocioEconomic from './dashboard/ChartSocioEconomic.vue'
+
+const version = window.env?.appVersion
+const { summary, loading, error, loadSummary } = useDashboard()
+
+const updatedAt = computed(() =>
+  summary.value
+    ? new Date(summary.value.generatedAt).toLocaleString('en-PH', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+      })
+    : ''
+)
+
+onMounted(loadSummary)
+
+function exportCsv() {
+  const s = summary.value
+  if (!s) return
+  const rows = [['Section', 'Item', 'Count']]
+  const add = (section, item, count) => rows.push([section, item, count ?? 0])
+
+  add('Totals', 'Residents', s.totals.residents)
+  add('Totals', 'Households', s.totals.households)
+  add('Totals', 'Families', s.totals.families)
+  add('Totals', 'New residents (last 30 days)', s.totals.newResidents30d)
+  add('Totals', 'Registered voters', s.totals.voters)
+  add('Totals', 'Senior citizens', s.totals.seniors)
+  add('Totals', 'PWD', s.totals.pwd)
+  add('Totals', '4Ps beneficiaries', s.totals.fourPs)
+  add('Blotter', 'Active cases', s.blotters.active)
+  add('Blotter', 'Regular blotter (all time)', s.blotters.regular)
+  add('Blotter', 'VAWC (all time)', s.blotters.vawc)
+  add('Certificates', 'Issued this month', s.certificates.thisMonth)
+  add('Certificates', 'Issued in total', s.certificates.total)
+  add('Business permits', 'Active', s.permits.active)
+  Object.entries(s.gender).forEach(([k, v]) => add('Gender', k, v))
+  s.ageGroups.forEach((g) => add('Age group', g.label, g.count))
+  add('Age group', 'No date of birth', s.ageUnknown)
+  s.population.forEach((p) => add(`Population per ${s.unitLabel}`, p.name, p.count))
+  Object.entries(s.livelihood).forEach(([k, v]) => add('Livelihood', k, v))
+  add('Livelihood', 'Unemployed / none', s.notWorking)
+  add('Livelihood', 'Not recorded', s.livelihoodUnknown)
+  s.incomeClasses.forEach((c) => add('Household income class', c.label, c.count))
+  add('Household income class', 'No income recorded', s.incomeUnknown)
+  Object.entries(s.water).forEach(([k, v]) => add('Household water system', k, v))
+
+  const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n')
+  const stamp = new Date().toISOString().slice(0, 10)
+  saveAs(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }), `barangay-dashboard-${stamp}.csv`)
+}
 </script>
-<style scoped>
-/* Hide scrollbar by default, show on scroll */
-.dashboard-scroll::-webkit-scrollbar {
-    width: 0px;
-    /* remove scrollbar for Chrome, Safari */
-}
-
-.dashboard-scroll {
-    -ms-overflow-style: auto;
-    /* IE and Edge */
-    scrollbar-width: thin;
-    /* Firefox */
-}
-
-/* Optional: fade scrollbar in when scrolling */
-.dashboard-scroll:hover::-webkit-scrollbar {
-    width: 8px;
-}
-
-.dashboard-scroll::-webkit-scrollbar-thumb {
-    background-color: rgba(107, 114, 128, 0.5);
-    /* semi-transparent gray */
-    border-radius: 8px;
-}
-</style>

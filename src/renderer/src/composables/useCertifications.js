@@ -23,10 +23,20 @@ export function useCertifications() {
         }
         return response;
     }
+
+    const editCertification = async(certification) => {
+        const response = await window.api.editCertification(certification);
+        if(response.success) {
+            console.log("Certification updated")
+        }else{
+            console.error("Failed to update", response.error)
+        }
+    }
     return {
         certs,
         saveCertification,
         fetchCerts,
+        editCertification
         
     }
 }
