@@ -2,7 +2,6 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 
 import LoginView from '../pages/auth/LoginView.vue'
 import HomeView from '../pages/secretary/HomeView.vue'
-import LoginToken from '../pages/auth/LoginToken.vue'
 import ResidentsView from '../pages/secretary/residents/ResidentsView.vue'
 import HouseHoldsView from '../pages/secretary/residents/HouseholdsView.vue'
 import BarangayClearance from '../pages/secretary/certificates/BarangayClearance.vue'
@@ -61,7 +60,6 @@ const routes = [
   // Secretary Routes
   { path: '/', redirect: '/login' },
   { path: '/login', component: LoginView },
-  { path: '/login-token', component: LoginToken },
   { path: '/home', component: HomeView },
   { path: '/residents', component: ResidentsView },
   { path: '/households', component: HouseHoldsView },

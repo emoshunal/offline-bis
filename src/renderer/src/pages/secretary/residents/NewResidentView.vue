@@ -82,12 +82,6 @@
             <span class="text-primary">Barangay Information System</span>.
           </p>
         </div>
-        <!-- <button
-          @click="seed"
-          class="h-11 px-6 bg-gray-900 text-white rounded-xl text-[10px] font-black uppercase tracking-[0.2em] hover:bg-primary transition-all shadow-xl shadow-gray-200"
-        >
-          Auto-Seed Data
-        </button> -->
       </header>
       <div class="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden mb-8">
         <div class="p-8 border-b border-gray-50 bg-gray-50/30 flex items-center justify-between">
@@ -723,13 +717,6 @@ import { useResidents } from '../../../composables/useResidents'
 import { useUsers } from '../../../composables/useUsers'
 import { useUnit } from '../../../composables/useUnit'
 
-// Dummy data generation
-import { generateDummyResidents } from '../../../seeder/AddResident'
-async function seed() {
-  await generateDummyResidents()
-  alert('Dummy residents seeded successfully')
-}
-//  end of dummy data generation
 const { addResident, searchFamilydHead, searchHouseholdHead } = useResidents()
 const { fetchUnit, unit } = useUnit()
 const { currentUser } = useUsers()

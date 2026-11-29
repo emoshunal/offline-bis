@@ -32,7 +32,6 @@ onMounted(() => {
 
 const hideSidebar = computed(() =>
   route.path.startsWith('/login')
-  || route.path.startsWith('/login-token')
   || route.path.startsWith('/superadmin')
   || route.path.startsWith('/treasurer')
   || route.path.startsWith('/pet-tag')
